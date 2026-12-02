@@ -1,0 +1,327 @@
+<mxfile host="app.diagrams.net" modified="2026-09-10T00:00:00.000Z" agent="architecture-diagram-author" version="24.7.17" type="device">
+  <diagram id="foundry-showcase-arch" name="Architecture">
+    <mxGraphModel dx="1800" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===================== TITLE ===================== -->
+        <mxCell id="TITLE" value="&lt;b&gt;Microsoft Foundry — End-to-End Agent Showcase &amp;amp; Observability&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;One Contoso scenario · five agent architectures · one control plane&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== CONTAINERS ===================== -->
+        <mxCell id="CT_CLIENT" value="Client &amp;amp; tooling" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#f4f5f7;strokeColor=#6b7280;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="260" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_GW" value="Azure — APIM AI Gateway" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#eef8f9;strokeColor=#0f7b8a;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0f5e6b;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="260" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_ACA" value="Azure — Container Apps (BYO agents)" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#eef4fd;strokeColor=#1f5fbf;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#17457f;" vertex="1" parent="1">
+          <mxGeometry x="720" y="130" width="300" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_FDY" value="Microsoft Foundry — control plane" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#f6effc;strokeColor=#6b3fa0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#4c2b73;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="130" width="620" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_OBS" value="Azure — Observability" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#fff7e8;strokeColor=#b26a00;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#8a5200;" vertex="1" parent="1">
+          <mxGeometry x="380" y="660" width="640" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_DATA" value="Azure — Knowledge &amp;amp; state" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#eefaf1;strokeColor=#157347;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0f5533;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="660" width="620" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="CT_LEGEND" value="Legend" style="rounded=0;html=1;dashed=1;dashPattern=8 6;fillColor=#ffffff;strokeColor=#9ca3af;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#4b5563;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="260" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== CLIENT NODES ===================== -->
+        <mxCell id="N1" value="&lt;b&gt;Developer / demo user&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;az · azd · PowerShell&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Microsoft_365_Content_Icons/Microsoft%20Blue/48x48%20Dark%20Blue%20Icon/Person.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e5e7eb;strokeColor=#6b7280;strokeWidth=1.5;fontSize=11;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="170" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N2" value="&lt;b&gt;azd CLI + Bicep (AVM)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;azd up · azd deploy&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/general/10009-icon-service-Templates.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e5e7eb;strokeColor=#6b7280;strokeWidth=1.5;fontSize=11;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="262" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N3" value="&lt;b&gt;agents/shared&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;trace · evaluate · redteam&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/management%20+%20governance/00012-icon-service-Application-Insights.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e5e7eb;strokeColor=#6b7280;strokeWidth=1.5;fontSize=11;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="354" width="200" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N4" value="&lt;b&gt;Browser&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;scenario 05 workflow UI&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/general/10783-icon-service-Browser.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e5e7eb;strokeColor=#6b7280;strokeWidth=1.5;fontSize=11;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="446" width="200" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== GATEWAY NODES ===================== -->
+        <mxCell id="N6" value="&lt;b&gt;APIM · /openai&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;managed identity · circuit breaker&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d4eff3;strokeColor=#0f7b8a;strokeWidth=1.5;fontSize=11;fontColor=#0b4a54;" vertex="1" parent="1">
+          <mxGeometry x="400" y="170" width="220" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N5" value="&lt;b&gt;APIM · /agents&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;path dispatch · optional Entra JWT&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d4eff3;strokeColor=#0f7b8a;strokeWidth=1.5;fontSize=11;fontColor=#0b4a54;" vertex="1" parent="1">
+          <mxGeometry x="400" y="262" width="220" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N7" value="&lt;b&gt;Key Vault&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;APIM subscription keys&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/security/10245-icon-service-Key-Vaults.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d4eff3;strokeColor=#0f7b8a;strokeWidth=1.5;fontSize=11;fontColor=#0b4a54;" vertex="1" parent="1">
+          <mxGeometry x="400" y="354" width="220" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N8" value="&lt;b&gt;Gateway policies&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;token limit · semantic cache · metrics&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/management%20+%20governance/10316-icon-service-Policy.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d4eff3;strokeColor=#0f7b8a;strokeWidth=1.5;fontSize=11;fontColor=#0b4a54;" vertex="1" parent="1">
+          <mxGeometry x="400" y="446" width="220" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== ACA NODES ===================== -->
+        <mxCell id="N12" value="&lt;b&gt;Container Registry&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;az acr build · AAD-only pulls&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/containers/10105-icon-service-Container-Registries.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d9e6fb;strokeColor=#1f5fbf;strokeWidth=1.5;fontSize=11;fontColor=#123a6b;" vertex="1" parent="1">
+          <mxGeometry x="740" y="170" width="260" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N9" value="&lt;b&gt;02 · ca-langgraph-agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;LangGraph · agentserver runtime&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d9e6fb;strokeColor=#1f5fbf;strokeWidth=1.5;fontSize=11;fontColor=#123a6b;" vertex="1" parent="1">
+          <mxGeometry x="740" y="262" width="260" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N10" value="&lt;b&gt;03 · ca-maf-agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;MAF triage + specialists as tools&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d9e6fb;strokeColor=#1f5fbf;strokeWidth=1.5;fontSize=11;fontColor=#123a6b;" vertex="1" parent="1">
+          <mxGeometry x="740" y="354" width="260" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N11" value="&lt;b&gt;05 · ca-workflow-agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;MAF workflow graph + SSE UI&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d9e6fb;strokeColor=#1f5fbf;strokeWidth=1.5;fontSize=11;fontColor=#123a6b;" vertex="1" parent="1">
+          <mxGeometry x="740" y="446" width="260" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== FOUNDRY NODES ===================== -->
+        <mxCell id="N13" value="&lt;b&gt;Foundry account + project&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;capability host · RBAC&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/03513-icon-service-AI-Studio.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="170" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N14" value="&lt;b&gt;01 · Prompt Agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Foundry-managed · Responses API&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="262" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N15" value="&lt;b&gt;04 · Hosted agent&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Foundry-built container · no keys&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="354" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N16" value="&lt;b&gt;Project connections&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;/openai · /agents/{langgraph,maf,workflow}&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/general/10808-icon-service-Globe-Success.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="446" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N17" value="&lt;b&gt;Model deployment — gpt-5&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;GlobalStandard · shared by all scenarios&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/03438-icon-service-Azure-OpenAI.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="170" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N18" value="&lt;b&gt;Foundry IQ / Agent Knowledge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;search-connection · grounded citations&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10044-icon-service-Cognitive-Search.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="262" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N20" value="&lt;b&gt;Entra agent identity + RBAC&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;managed identity · role assignments&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Microsoft_Entra_architecture_icons/Microsoft%20Entra%20color%20icons%20SVG/Microsoft%20Entra%20ID%20color%20icon.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="354" width="270" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N19" value="&lt;b&gt;Tracing · Evaluations · Red teaming&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;identical surface for all 5 scenarios&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/management%20+%20governance/10316-icon-service-Policy.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#e7d9f7;strokeColor=#6b3fa0;strokeWidth=1.5;fontSize=11;fontColor=#3f2263;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="446" width="270" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== OBSERVABILITY NODES ===================== -->
+        <mxCell id="N23" value="&lt;b&gt;Application Insights&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;OTel spans · gen_ai semconv&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/management%20+%20governance/00012-icon-service-Application-Insights.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#ffe9c2;strokeColor=#b26a00;strokeWidth=1.5;fontSize=11;fontColor=#6b3f00;" vertex="1" parent="1">
+          <mxGeometry x="400" y="710" width="280" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N24" value="&lt;b&gt;Log Analytics workspace&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;ACA + APIM diagnostics · KQL&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/analytics/00009-icon-service-Log-Analytics-Workspaces.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#ffe9c2;strokeColor=#b26a00;strokeWidth=1.5;fontSize=11;fontColor=#6b3f00;" vertex="1" parent="1">
+          <mxGeometry x="700" y="710" width="300" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== DATA NODES ===================== -->
+        <mxCell id="N22" value="&lt;b&gt;Cosmos DB (serverless)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;agent state store&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d5f0de;strokeColor=#157347;strokeWidth=1.5;fontSize=11;fontColor=#0d4a2c;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="710" width="250" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="N21" value="&lt;b&gt;Azure AI Search&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Foundry IQ index · semantic + AAD&lt;/font&gt;" style="shape=label;html=1;rounded=0;whiteSpace=wrap;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10044-icon-service-Cognitive-Search.svg;imageWidth=26;imageHeight=26;imageAlign=left;imageVerticalAlign=middle;spacingLeft=42;align=left;verticalAlign=middle;fillColor=#d5f0de;strokeColor=#157347;strokeWidth=1.5;fontSize=11;fontColor=#0d4a2c;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="710" width="270" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== LEGEND CONTENT ===================== -->
+        <mxCell id="LG1" value="" style="html=1;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#374151;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="700" as="sourcePoint" />
+            <mxPoint x="110" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LG1T" value="request / data flow" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="118" y="688" width="170" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="LG2" value="" style="html=1;rounded=0;endArrow=blockThin;endFill=1;strokeColor=#374151;strokeWidth=2;dashed=1;dashPattern=6 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="732" as="sourcePoint" />
+            <mxPoint x="110" y="732" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LG2T" value="provisioning / identity / telemetry" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="118" y="720" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="LG3T" value="Dashed containers = deployment domain.&#10;01–05 = the five reference agent scenarios.&#10;Icons: aka.ms/MsiconsCollections" style="text;html=1;align=left;verticalAlign=top;fontSize=9;fontColor=#6b7280;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="58" y="756" width="230" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== EDGES ===================== -->
+        <mxCell id="E1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4b5563;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N1" target="N2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E4" value="azd up · Bicep + AVM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b7280;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#4b5563;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.273;exitDx=0;exitDy=0;entryX=0.242;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N2" target="CT_FDY">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="280" />
+              <mxPoint x="332" y="78" />
+              <mxPoint x="1250" y="78" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E5" value="invoke" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N3" target="N5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="316" y="387" />
+              <mxPoint x="316" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E6" value="invoke 01 · 04 — Responses API" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#4c2b73;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.697;exitDx=0;exitDy=0;entryX=0.081;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="N3" target="CT_FDY">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="364" y="400" />
+              <mxPoint x="364" y="584" />
+              <mxPoint x="1150" y="584" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E7" value="workflow UI · SSE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f5fbf;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#17457f;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.231;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="N4" target="N11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="348" y="479" />
+              <mxPoint x="348" y="566" />
+              <mxPoint x="800" y="566" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E8" value="/agents/langgraph" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N5" target="N9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E9" value="/agents/maf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.606;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N5" target="N10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="302" />
+              <mxPoint x="660" y="387" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E10" value="/agents/workflow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.758;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N5" target="N11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="676" y="312" />
+              <mxPoint x="676" y="479" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E11" value="model calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f5fbf;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#17457f;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.303;entryDx=0;entryDy=0;" edge="1" parent="1" source="CT_ACA" target="N6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="692" y="424" />
+              <mxPoint x="692" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E12" value="APIM key" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0;exitY=0.857;exitDx=0;exitDy=0;entryX=1;entryY=0.697;entryDx=0;entryDy=0;" edge="1" parent="1" source="CT_ACA" target="N7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="708" y="490" />
+              <mxPoint x="708" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E13" value="MI auth · token limit · token metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f7b8a;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0b4a54;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.481;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N6" target="N17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="104" />
+              <mxPoint x="1560" y="104" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E14" value="image pull" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f5fbf;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#17457f;labelBackgroundColor=#ffffff;align=left;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N12" target="N9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E15" value="remote build (azd deploy)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#4c2b73;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.242;entryDx=0;entryDy=0;" edge="1" parent="1" source="N12" target="N15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="203" />
+              <mxPoint x="1050" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E16" value="grounding" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#4c2b73;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N14" target="N18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.197;exitDx=0;exitDy=0;entryX=0;entryY=0.455;entryDx=0;entryDy=0;" edge="1" parent="1" source="N14" target="N17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1382" y="275" />
+              <mxPoint x="1382" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.394;exitDx=0;exitDy=0;entryX=0;entryY=0.727;entryDx=0;entryDy=0;" edge="1" parent="1" source="N15" target="N17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1396" y="380" />
+              <mxPoint x="1396" y="218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;exitX=0;exitY=0.697;exitDx=0;exitDy=0;entryX=1;entryY=0.697;entryDx=0;entryDy=0;" edge="1" parent="1" source="N20" target="N15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E20" value="same trace / eval surface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6b3fa0;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#4c2b73;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N16" target="N19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E21" value="index" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#157347;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#0f5533;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=1;exitY=0.727;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N18" target="N21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1750" y="310" />
+              <mxPoint x="1750" y="686" />
+              <mxPoint x="1565" y="686" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E22" value="OTel spans · eval runs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b26a00;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#8a5200;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0.481;exitY=1;exitDx=0;exitDy=0;entryX=0.786;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N19" target="N23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="620" />
+              <mxPoint x="620" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E23" value="OTel spans" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b26a00;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#8a5200;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0.533;exitY=1;exitDx=0;exitDy=0;entryX=0.429;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CT_ACA" target="N23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="602" />
+              <mxPoint x="520" y="602" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="E24" value="token metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b26a00;strokeWidth=2;endArrow=blockThin;endFill=1;fontSize=10;fontColor=#8a5200;labelBackgroundColor=#ffffff;align=left;exitX=0.308;exitY=1;exitDx=0;exitDy=0;entryX=0.214;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CT_GW" target="N23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b26a00;strokeWidth=2;endArrow=blockThin;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N23" target="N24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E26" value="agent state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#157347;strokeWidth=2;endArrow=blockThin;endFill=1;dashed=1;dashPattern=6 4;fontSize=10;fontColor=#0f5533;labelBackgroundColor=#ffffff;verticalAlign=bottom;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CT_ACA" target="N22">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="638" />
+              <mxPoint x="1245" y="638" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

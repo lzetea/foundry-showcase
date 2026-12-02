@@ -47,6 +47,9 @@ param aiFoundryProjectName string = ''
 @description('Model deployment name passed to hosted agents. Must exist in aiProjectDeployments.')
 param modelDeploymentName string = 'gpt-5'
 
+@description('Capacity (TPM units) for the default model deployment. Raise for shared environments; the template would otherwise reset a hand-tuned capacity on every provision.')
+param modelCapacity int = 10
+
 @description('Model deployments. Defaults to a single gpt-5 GlobalStandard deployment. Override to deploy additional or different models.')
 param aiProjectDeployments array = [
   {
@@ -58,7 +61,7 @@ param aiProjectDeployments array = [
     }
     sku: {
       name: 'GlobalStandard'
-      capacity: 10
+      capacity: modelCapacity
     }
   }
 ]
@@ -91,6 +94,9 @@ param mafContainerImage string = ''
 @description('LangGraph agent container image reference. Empty skips the LangGraph container app.')
 param langGraphContainerImage string = ''
 
+@description('Workflow agent container image (scenario 05). Leave empty on first deploy; the per-scenario deploy script rolls the real image.')
+param workflowContainerImage string = ''
+
 @description('Publisher email for APIM. Empty skips APIM.')
 param apimPublisherEmail string = ''
 
@@ -102,6 +108,10 @@ param apimAgentsJwtTenantId string = tenant().tenantId
 
 @description('Persist APIM subscription keys to Key Vault for downstream consumers.')
 param apimSecretsToKeyVault bool = true
+
+@description('Key Vault public network access. PoC default is Enabled; set to Disabled on environments that have been hardened so a re-provision does not re-open the vault.')
+@allowed([ 'Enabled', 'Disabled' ])
+param keyVaultPublicNetworkAccess string = 'Enabled'
 
 @description('Tokens-per-minute limit for the Azure OpenAI API behind APIM.')
 param apimTokenLimitTpm int = 100000
@@ -205,11 +215,13 @@ module compute 'modules/compute-layer.bicep' = if (enableComputeLayer) {
     containerRegistryLoginServer: aiFoundry.outputs.containerRegistryLoginServer
     mafContainerImage: mafContainerImage
     langGraphContainerImage: langGraphContainerImage
+    workflowContainerImage: workflowContainerImage
     modelDeploymentName: modelDeploymentName
     apimPublisherEmail: apimPublisherEmail
     apimAgentsJwtAudience: apimAgentsJwtAudience
     apimAgentsJwtTenantId: empty(apimAgentsJwtTenantId) ? tenant().tenantId : apimAgentsJwtTenantId
     apimSecretsToKeyVault: apimSecretsToKeyVault
+    keyVaultPublicNetworkAccess: keyVaultPublicNetworkAccess
     apimTokenLimitTpm: apimTokenLimitTpm
     apimOpenAiApiVersion: apimOpenAiApiVersion
   }
@@ -249,9 +261,11 @@ output AZURE_AI_SEARCH_RESOURCE_ID string = enableAiSearch ? aiSearch!.outputs.r
 output ACA_ENVIRONMENT_NAME string = enableComputeLayer ? compute!.outputs.acaEnvironmentName : ''
 output MAF_AGENT_FQDN string = enableComputeLayer ? compute!.outputs.mafAgentFqdn : ''
 output LANGGRAPH_AGENT_FQDN string = enableComputeLayer ? compute!.outputs.langGraphAgentFqdn : ''
+output WORKFLOW_AGENT_FQDN string = enableComputeLayer ? compute!.outputs.workflowAgentFqdn : ''
 output APIM_GATEWAY_URL string = enableComputeLayer ? compute!.outputs.apimGatewayUrl : ''
 output APIM_MAF_AGENT_URL string = enableComputeLayer ? compute!.outputs.apimMafAgentUrl : ''
 output APIM_LANGGRAPH_AGENT_URL string = enableComputeLayer ? compute!.outputs.apimLangGraphAgentUrl : ''
+output APIM_WORKFLOW_AGENT_URL string = enableComputeLayer ? compute!.outputs.apimWorkflowAgentUrl : ''
 output APIM_OPENAI_GATEWAY_URL string = enableComputeLayer ? compute!.outputs.apimOpenAiGatewayUrl : ''
 output APIM_AGENTS_SUBSCRIPTION_RESOURCE_ID string = enableComputeLayer ? compute!.outputs.apimAgentsSubscriptionResourceId : ''
 output APIM_OPENAI_SUBSCRIPTION_RESOURCE_ID string = enableComputeLayer ? compute!.outputs.apimOpenAiSubscriptionResourceId : ''

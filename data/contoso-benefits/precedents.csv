@@ -1,0 +1,10 @@
+precedent_id,country_code,year,topic,action_taken,outcome,volume_impact_pct,doc_ref
+PRE-BR-2023,BR,2023,instant-payments,Repriced merchant commissions and launched a wallet top-up product before the rule took effect,Retained 88 percent of benefit volume but float balance fell sharply,-12,Memo PAT Reform 2023
+PRE-BR-2019,BR,2019,eligibility,Renegotiated acceptance contracts after the eligible-merchant list was narrowed,Volume recovered within two quarters,-4,PAT Playbook v4
+PRE-FR-2025,FR,2025,digitisation,Migrated paper users to cards over eighteen months with employer co-funded onboarding,Digital share rose from 61 to 94 percent with no volume loss,1,Titre-Restaurant Digitisation Review
+PRE-IT-2024,IT,2024,fee-cap,Absorbed the commission cap and offset it with higher employer service fees,Margin held flat after repricing,-2,Buoni Pasto Fee Cap Note
+PRE-BE-2016,BE,2016,digitisation,Ran an electronic-only migration ahead of the mandate date,Completed migration two quarters early,0,Belgium E-voucher Migration Report
+PRE-RO-2024,RO,2024,indexation,Passed the indexed face value through to employers at renewal,Benefit volume rose in line with indexation,6,Romania Indexation Brief
+PRE-ES-2022,ES,2022,tax-exemption,Added automated usage evidence capture to the employer portal,Avoided withholding exposure for remote-worker clients,0,Spain Exemption Compliance Note
+PRE-TR-2023,TR,2023,eligibility,Re-registered merchants against the revised category list,Lost 9 percent of acceptance points in the first quarter,-7,Turkey Merchant Category Review
+PRE-CZ-2021,CZ,2021,scheme-design,Launched a competing cash-allowance product alongside vouchers,Retained employer clients but at a lower take rate,-9,Czechia Allowance Response

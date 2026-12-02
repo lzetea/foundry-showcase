@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "dataset": {
+    "id": "synthetic-service-review-dataset",
+    "title": "Synthetic service-review dataset and limitations",
+    "source_path": "/knowledge/review/dataset",
+    "synthetic": true,
+    "classification": "SYNTHETIC DEMO DATA - NOT PRODUCTION",
+    "disclaimer": "All Contoso Benefits service-review counters, thresholds, incidents, roles and delivery targets in this demo are synthetic, fictional and not production data. They describe no actual Contoso Benefits service performance or contractual commitments.",
+    "effort_note": "Baseline hours per country: unknown (ask owner). Time saved: unknown (ask owner). ROI: unknown. The slide requires asking the owner; do not estimate effort, savings or ROI."
+  },
+  "kpi_glossary": {
+    "id": "synthetic-service-review-kpi-glossary",
+    "title": "Synthetic KPI glossary",
+    "source_path": "/knowledge/review/kpi-glossary",
+    "synthetic": true,
+    "entries": {
+      "weighted_sla_pct": {
+        "name": "Weighted SLA attainment",
+        "definition": "Priority-weighted share of resolved incidents that met their synthetic resolution SLA. Every resolved incident belongs to exactly one eligibility bucket. This is a ratio of weighted counts, not an average of bucket percentages.",
+        "unit": "%",
+        "formula": "100 * sum(met[p] * weight[p]) / sum(eligible[p] * weight[p])",
+        "source_fields": ["sla_by_priority.*.met", "sla_by_priority.*.eligible", "sla_rules.priority_weights"]
+      },
+      "availability_pct": {
+        "name": "Service availability",
+        "definition": "Share of total in-scope service minutes without recorded downtime. Downtime is included in total service minutes; no outage exclusion is assumed.",
+        "unit": "%",
+        "formula": "100 * (total_service_minutes - downtime_minutes) / total_service_minutes",
+        "source_fields": ["total_service_minutes", "downtime_minutes"]
+      },
+      "mean_resolution_minutes": {
+        "name": "Mean resolution time",
+        "definition": "Total elapsed resolution minutes for incidents resolved in this period divided by the number resolved. Resolutions may include incidents in opening backlog.",
+        "unit": "minutes",
+        "formula": "resolution_minutes_total / incidents_resolved",
+        "source_fields": ["resolution_minutes_total", "incidents_resolved"]
+      },
+      "mean_first_response_minutes": {
+        "name": "Mean first-response time",
+        "definition": "Total first-response minutes for this period's newly opened incidents that received a response, divided by that responded cohort. It is not divided by the number of resolutions.",
+        "unit": "minutes",
+        "formula": "first_response_minutes_total / first_response_count",
+        "source_fields": ["first_response_minutes_total", "first_response_count"]
+      },
+      "backlog": {
+        "name": "Closing backlog",
+        "definition": "Open incidents at period end. These synthetic counters assume no transfers, cancellations or reopenings outside incidents_opened and incidents_resolved.",
+        "unit": "incidents",
+        "formula": "opening_backlog + incidents_opened - incidents_resolved",
+        "source_fields": ["opening_backlog", "incidents_opened", "incidents_resolved"]
+      }
+    }
+  },
+  "sla_rules": {
+    "id": "synthetic-service-review-sla-rules",
+    "title": "Synthetic SLA rules",
+    "source_path": "/knowledge/review/sla-rules",
+    "synthetic": true,
+    "policy": "These are fictional demo thresholds, not actual Contoso Benefits SLAs. Boundaries are inclusive. Parse thresholds and weights as Decimal and compare exact, unrounded ratios. Values are rounded to two decimal places only for display; backlog is an integer. Zero denominators and inconsistent counters are invalid, not a pass or a zero-valued KPI. Compare only with the immediately preceding calendar month; never substitute another period.",
+    "priority_weights": {"P1": "5", "P2": "3", "P3": "1"},
+    "rules": {
+      "weighted_sla_pct": {
+        "operator": ">=",
+        "target": "95",
+        "responsible_role": "Fictional Incident Management Lead",
+        "breach_action": "Review the synthetic missed-SLA cases by priority and rehearse an escalation checkpoint before each resolution deadline.",
+        "sustain_action": "Sample one synthetic resolved case per priority to verify that the escalation checkpoint remains effective."
+      },
+      "availability_pct": {
+        "operator": ">=",
+        "target": "99.5",
+        "responsible_role": "Fictional Service Reliability Lead",
+        "breach_action": "Walk through the synthetic downtime highlights, rehearse failover and document a rollback checkpoint in the next tabletop review.",
+        "sustain_action": "Rehearse the synthetic failover checklist and verify that downtime accounting includes the full service scope."
+      },
+      "mean_resolution_minutes": {
+        "operator": "<=",
+        "target": "240",
+        "responsible_role": "Fictional Support Operations Lead",
+        "breach_action": "Inspect the synthetic resolved-incident cohort for handoff delays and rehearse a single-owner resolution handoff.",
+        "sustain_action": "Sample the synthetic resolution cohort and check that elapsed resolution minutes and resolution counts reconcile."
+      },
+      "mean_first_response_minutes": {
+        "operator": "<=",
+        "target": "30",
+        "responsible_role": "Fictional Service Desk Lead",
+        "breach_action": "Replay synthetic intake and acknowledgement steps, then assign a fictional backup responder in the tabletop rota.",
+        "sustain_action": "Sample synthetic first responses and verify that only the responded, newly opened cohort enters the mean."
+      },
+      "backlog": {
+        "operator": "<=",
+        "target": "20",
+        "responsible_role": "Fictional Country SDM",
+        "breach_action": "Triage the synthetic closing backlog by priority and assign fictional review owners to the oldest sample cases.",
+        "sustain_action": "Reconcile synthetic opening backlog, newly opened incidents and resolutions before the next mock review."
+      }
+    }
+  },
+  "report_template": {
+    "id": "synthetic-service-review-report-template",
+    "title": "Synthetic service-review report template",
+    "source_path": "/knowledge/review/report-template",
+    "synthetic": true,
+    "report_title": "Synthetic monthly service review - {country_name} ({country}) - {month}",
+    "markdown": "# {title}\n\n> {classification}\n\n## Executive summary\n\n{executive_summary}\n\n## KPI / SLA table\n\n{kpi_table}\n\n## Incidents and trends\n\n{incidents_and_trends}\n\n## Proposed actions (fictional roles only)\n\n{actions}\n\n## Caveats\n\n{caveats}\n\n## Source glossary\n\n{source_glossary}\n"
+  },
+  "delivery_targets": {
+    "id": "synthetic-service-review-delivery-targets",
+    "title": "Synthetic SDM delivery targets",
+    "source_path": "/knowledge/review/delivery-targets",
+    "synthetic": true,
+    "note": "Synthetic routing targets only. No email or Teams message is sent by this business-data layer."
+  },
+  "countries": {
+    "ES": {
+      "name": "Spain",
+      "aliases": ["ES", "ESP", "Spain", "Espa\u00f1a", "Espanha"],
+      "synthetic": true,
+      "baseline_hours": null,
+      "time_saved_hours": null,
+      "roi": null,
+      "delivery_targets": [
+        {"id": "synthetic-es-sdm-email", "channel": "email", "display_name": "Fictional Spain SDM", "address": "sdm.es@contoso-demo.example", "synthetic": true},
+        {"id": "synthetic-es-sdm-teams", "channel": "teams", "display_name": "Fictional Spain service-review team", "target_id": "mock-teams-es-service-review", "synthetic": true}
+      ],
+      "periods": {
+        "2026-08": {
+          "id": "synthetic-service-review-es-2026-08",
+          "title": "Synthetic Spain operational counters - 2026-08",
+          "source_path": "/knowledge/review/operations-es-2026-08",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 20,
+            "incidents_opened": 100,
+            "incidents_resolved": 100,
+            "resolution_minutes_total": 27000,
+            "first_response_count": 100,
+            "first_response_minutes_total": 3500,
+            "total_service_minutes": 44640,
+            "downtime_minutes": 144,
+            "sla_by_priority": {"P1": {"eligible": 10, "met": 9}, "P2": {"eligible": 30, "met": 27}, "P3": {"eligible": 60, "met": 58}}
+          },
+          "highlights": [
+            {"id": "SYN-ES-202608-01", "priority": "P1", "summary": "Synthetic gateway restart delayed the fictional service.", "impact_minutes": 90, "synthetic": true},
+            {"id": "SYN-ES-202608-02", "priority": "P2", "summary": "Synthetic queue reconnection required a tabletop handoff.", "impact_minutes": 54, "synthetic": true}
+          ]
+        },
+        "2026-09": {
+          "id": "synthetic-service-review-es-2026-09",
+          "title": "Synthetic Spain operational counters - 2026-09",
+          "source_path": "/knowledge/review/operations-es-2026-09",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 20,
+            "incidents_opened": 110,
+            "incidents_resolved": 115,
+            "resolution_minutes_total": 25300,
+            "first_response_count": 110,
+            "first_response_minutes_total": 2750,
+            "total_service_minutes": 43200,
+            "downtime_minutes": 300,
+            "sla_by_priority": {"P1": {"eligible": 10, "met": 10}, "P2": {"eligible": 35, "met": 34}, "P3": {"eligible": 70, "met": 69}}
+          },
+          "highlights": [
+            {"id": "SYN-ES-202609-01", "priority": "P1", "summary": "Synthetic authentication failover rehearsal exceeded its mock window.", "impact_minutes": 180, "synthetic": true},
+            {"id": "SYN-ES-202609-02", "priority": "P2", "summary": "Synthetic batch reconnection extended fictional downtime.", "impact_minutes": 120, "synthetic": true}
+          ]
+        }
+      }
+    },
+    "BR": {
+      "name": "Brazil",
+      "aliases": ["BR", "BRA", "Brazil", "Brasil"],
+      "synthetic": true,
+      "baseline_hours": null,
+      "time_saved_hours": null,
+      "roi": null,
+      "delivery_targets": [
+        {"id": "synthetic-br-sdm-email", "channel": "email", "display_name": "Fictional Brazil SDM", "address": "sdm.br@contoso-demo.example", "synthetic": true},
+        {"id": "synthetic-br-sdm-teams", "channel": "teams", "display_name": "Fictional Brazil service-review team", "target_id": "mock-teams-br-service-review", "synthetic": true}
+      ],
+      "periods": {
+        "2026-08": {
+          "id": "synthetic-service-review-br-2026-08",
+          "title": "Synthetic Brazil operational counters - 2026-08",
+          "source_path": "/knowledge/review/operations-br-2026-08",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 30,
+            "incidents_opened": 120,
+            "incidents_resolved": 110,
+            "resolution_minutes_total": 26400,
+            "first_response_count": 120,
+            "first_response_minutes_total": 3600,
+            "total_service_minutes": 44640,
+            "downtime_minutes": 446,
+            "sla_by_priority": {"P1": {"eligible": 10, "met": 10}, "P2": {"eligible": 30, "met": 29}, "P3": {"eligible": 70, "met": 68}}
+          },
+          "highlights": [
+            {"id": "SYN-BR-202608-01", "priority": "P1", "summary": "Synthetic processing-worker restart interrupted the fictional service.", "impact_minutes": 300, "synthetic": true},
+            {"id": "SYN-BR-202608-02", "priority": "P2", "summary": "Synthetic retry-queue recovery extended the mock recovery window.", "impact_minutes": 146, "synthetic": true}
+          ]
+        },
+        "2026-09": {
+          "id": "synthetic-service-review-br-2026-09",
+          "title": "Synthetic Brazil operational counters - 2026-09",
+          "source_path": "/knowledge/review/operations-br-2026-09",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 40,
+            "incidents_opened": 130,
+            "incidents_resolved": 125,
+            "resolution_minutes_total": 33750,
+            "first_response_count": 130,
+            "first_response_minutes_total": 2600,
+            "total_service_minutes": 43200,
+            "downtime_minutes": 120,
+            "sla_by_priority": {"P1": {"eligible": 15, "met": 14}, "P2": {"eligible": 40, "met": 35}, "P3": {"eligible": 70, "met": 67}}
+          },
+          "highlights": [
+            {"id": "SYN-BR-202609-01", "priority": "P1", "summary": "Synthetic cache-reset rehearsal caused a short fictional interruption.", "impact_minutes": 75, "synthetic": true},
+            {"id": "SYN-BR-202609-02", "priority": "P2", "summary": "Synthetic relay resynchronization completed after a mock handoff.", "impact_minutes": 45, "synthetic": true}
+          ]
+        }
+      }
+    },
+    "FR": {
+      "name": "France",
+      "aliases": ["FR", "FRA", "France", "Francia", "Fran\u00e7a"],
+      "synthetic": true,
+      "baseline_hours": null,
+      "time_saved_hours": null,
+      "roi": null,
+      "delivery_targets": [
+        {"id": "synthetic-fr-sdm-email", "channel": "email", "display_name": "Fictional France SDM", "address": "sdm.fr@contoso-demo.example", "synthetic": true},
+        {"id": "synthetic-fr-sdm-teams", "channel": "teams", "display_name": "Fictional France service-review team", "target_id": "mock-teams-fr-service-review", "synthetic": true}
+      ],
+      "periods": {
+        "2026-08": {
+          "id": "synthetic-service-review-fr-2026-08",
+          "title": "Synthetic France operational counters - 2026-08",
+          "source_path": "/knowledge/review/operations-fr-2026-08",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 10,
+            "incidents_opened": 80,
+            "incidents_resolved": 75,
+            "resolution_minutes_total": 13500,
+            "first_response_count": 80,
+            "first_response_minutes_total": 2880,
+            "total_service_minutes": 44640,
+            "downtime_minutes": 60,
+            "sla_by_priority": {"P1": {"eligible": 5, "met": 5}, "P2": {"eligible": 20, "met": 19}, "P3": {"eligible": 50, "met": 48}}
+          },
+          "highlights": [
+            {"id": "SYN-FR-202608-01", "priority": "P2", "summary": "Synthetic directory synchronization delayed fictional responses.", "impact_minutes": 40, "synthetic": true},
+            {"id": "SYN-FR-202608-02", "priority": "P3", "summary": "Synthetic retry interval interrupted a mock background service.", "impact_minutes": 20, "synthetic": true}
+          ]
+        },
+        "2026-09": {
+          "id": "synthetic-service-review-fr-2026-09",
+          "title": "Synthetic France operational counters - 2026-09",
+          "source_path": "/knowledge/review/operations-fr-2026-09",
+          "synthetic": true,
+          "counters": {
+            "opening_backlog": 15,
+            "incidents_opened": 85,
+            "incidents_resolved": 90,
+            "resolution_minutes_total": 16200,
+            "first_response_count": 85,
+            "first_response_minutes_total": 2550,
+            "total_service_minutes": 43200,
+            "downtime_minutes": 240,
+            "sla_by_priority": {"P1": {"eligible": 5, "met": 4}, "P2": {"eligible": 25, "met": 24}, "P3": {"eligible": 60, "met": 60}}
+          },
+          "highlights": [
+            {"id": "SYN-FR-202609-01", "priority": "P1", "summary": "Synthetic routing reload exceeded the fictional maintenance window.", "impact_minutes": 180, "synthetic": true},
+            {"id": "SYN-FR-202609-02", "priority": "P2", "summary": "Synthetic batch rescheduling extended mock service downtime.", "impact_minutes": 60, "synthetic": true}
+          ]
+        }
+      }
+    }
+  }
+}

@@ -23,6 +23,7 @@ from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProces
 from azure.ai.projects.telemetry import AIProjectInstrumentor
 
 from agents.shared.config import get_clients
+from agents.benefits.common import REVIEW, SUPPORT
 from agents.shared.registry import SCENARIOS, get_handle
 
 os.environ.setdefault("AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING", "true")
@@ -34,6 +35,21 @@ SAMPLE_QUERIES: list[tuple[str, str]] = [
     ("Find me a luxury hotel in Paris with a pool.", "paris-luxury-hotel"),
     ("I need a cheap car rental in Cancun.", "cancun-car-rental"),
 ]
+
+# Scenarios that do not run on the Contoso Travel dataset supply their own inputs.
+SCENARIO_QUERIES: dict[str, list[tuple[str, str]]] = {
+    "05_workflow": [
+        ("BR", "brazil-instant-payments"),
+        ("RO", "romania-indexation"),
+        ("CZ", "czechia-allowance-review"),
+    ],
+    SUPPORT.scenario: [(query, f"support-{index}") for index, query in enumerate(SUPPORT.queries, 1)],
+    REVIEW.scenario: [(query, f"review-{index}") for index, query in enumerate(REVIEW.queries, 1)],
+}
+
+
+def queries_for(scenario: str) -> list[tuple[str, str]]:
+    return SCENARIO_QUERIES.get(scenario, SAMPLE_QUERIES)
 
 
 def _run_spans(handle, tracer, queries):
@@ -58,7 +74,7 @@ def _console_mode(handle):
     AIProjectInstrumentor().instrument()
     try:
         tracer = trace.get_tracer(f"contoso-travel-{handle.scenario}-console")
-        _run_spans(handle, tracer, SAMPLE_QUERIES[:1])
+        _run_spans(handle, tracer, queries_for(handle.scenario)[:1])
     finally:
         tracer_provider.shutdown()
         AIProjectInstrumentor().uninstrument()
@@ -85,7 +101,7 @@ def _azure_monitor_mode(handle):
     AIProjectInstrumentor().instrument()
     try:
         tracer = trace.get_tracer(f"contoso-travel-{handle.scenario}-azmon")
-        _run_spans(handle, tracer, SAMPLE_QUERIES)
+        _run_spans(handle, tracer, queries_for(handle.scenario))
     finally:
         AIProjectInstrumentor().uninstrument()
 

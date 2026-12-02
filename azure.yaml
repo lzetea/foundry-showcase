@@ -3,7 +3,7 @@
 name: demo-foundry-showcase
 services:
     contoso-travel-hosted:
-        project: agents/04_hosted_agent/agent
+        project: agents/travel/04_hosted_agent/agent
         host: azure.ai.agent
         language: docker
         docker:

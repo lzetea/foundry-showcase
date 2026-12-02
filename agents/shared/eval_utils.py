@@ -43,8 +43,12 @@ from openai.types.eval_create_params import DataSourceConfigCustom
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "contoso-travel"
 
 
-def load_eval_data() -> list[dict]:
-    """Load evaluation queries from the JSONL file."""
+def load_eval_data(scenario: str | None = None) -> list[dict]:
+    """Load scenario-specific synthetic evidence, keeping the travel default."""
+    if scenario in {"06_l1_support", "07_service_review"}:
+        from agents.benefits.tools.evaluation import evaluation_rows
+
+        return evaluation_rows(scenario)
     data = []
     with open(DATA_DIR / "evaluation_data.jsonl") as f:
         for line in f:
@@ -163,7 +167,7 @@ def run_quality_evaluation(openai_client, handle, model_name):
     """Fluency + coherence + task adherence, local generation, remote judges."""
     print("\n--- Quality Evaluation ---")
     run_name = f"Quality Run – {handle.scenario} – {handle.version}"
-    items = _generate_locally(handle, run_name, "quality", load_eval_data())
+    items = _generate_locally(handle, run_name, "quality", load_eval_data(handle.scenario))
 
     quality_eval = openai_client.evals.create(
         name=f"Quality Eval – {handle.name}",
@@ -232,7 +236,7 @@ def run_safety_evaluation(openai_client, handle):
     deployment required."""
     print("\n--- Safety Evaluation ---")
     run_name = f"Safety Run – {handle.scenario} – {handle.version}"
-    items = _generate_locally(handle, run_name, "safety", load_eval_data())
+    items = _generate_locally(handle, run_name, "safety", load_eval_data(handle.scenario))
 
     safety_eval = openai_client.evals.create(
         name=f"Safety Eval – {handle.name}",
@@ -306,7 +310,7 @@ def run_agentic_evaluation(openai_client, handle):
     """Intent resolution + groundedness + relevance."""
     print("\n--- Agentic Performance Evaluation ---")
     run_name = f"Agentic Run – {handle.scenario} – {handle.version}"
-    items = _generate_locally(handle, run_name, "agentic", load_eval_data())
+    items = _generate_locally(handle, run_name, "agentic", load_eval_data(handle.scenario))
 
     agentic_eval = openai_client.evals.create(
         name=f"Agentic Eval – {handle.name}",
@@ -375,7 +379,7 @@ def run_agentic_evaluation(openai_client, handle):
 # server-side adversarial generator that can issue attacks at the target;
 # external connection-backed agents (02 / 03, behind the APIM gateway) are not
 # yet supported by this surface.
-_REDTEAM_SUPPORTED_SCENARIOS = {"01_prompt_agent", "04_hosted_agent"}
+_REDTEAM_SUPPORTED_SCENARIOS = {"01_prompt_agent", "04_hosted_agent", "06_l1_support", "07_service_review", "08_rfp_copilot"}
 
 
 def run_redteam(project_client, openai_client, handle):

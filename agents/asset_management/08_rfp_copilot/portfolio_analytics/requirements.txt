@@ -1,0 +1,9 @@
+a2a-sdk[http-server]==1.1.2
+fastapi==0.141.1
+uvicorn==0.53.0
+langchain==1.4.1
+langchain-openai==1.6.2
+langchain-azure-ai[opentelemetry]==1.2.10
+azure-identity>=1.25,<2
+azure-monitor-opentelemetry>=1.8,<2
+opentelemetry-instrumentation-fastapi>=0.61b0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load-test a Contoso Travel scenario to seed traces for the observe / continuous-eval story.
+"""Load-test a registered scenario to seed traces for the observe / continuous-eval story.
 
 Adapted from the Microsoft Build LAB540 workshop's load-test script. The goal is
 **not** benchmarking - it is to generate enough agent traffic that Application
@@ -42,6 +42,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from opentelemetry import trace  # noqa: E402
 
 from agents.shared.registry import SCENARIOS, get_handle  # noqa: E402
+from agents.benefits.common import SPECS as CONTOSO_SCENARIOS  # noqa: E402
 
 DEFAULT_PROMPTS = REPO_ROOT / "data" / "contoso-travel" / "sample_prompts.jsonl"
 EVAL_PROMPTS = REPO_ROOT / "data" / "contoso-travel" / "evaluation_data.jsonl"
@@ -86,6 +87,15 @@ def _load_prompts(path: Path) -> list[str]:
             if text:
                 prompts.append(text)
     return prompts
+
+
+def _select_prompts(scenario: str, path: Path | None = None) -> tuple[list[str], str]:
+    if path is not None:
+        return _load_prompts(path), str(path)
+    if scenario in CONTOSO_SCENARIOS:
+        return list(CONTOSO_SCENARIOS[scenario].queries), f"{scenario} synthetic demo prompts"
+    path = DEFAULT_PROMPTS if DEFAULT_PROMPTS.exists() else EVAL_PROMPTS
+    return _load_prompts(path), str(path)
 
 
 def _invoke_with_retry(handle, prompt: str, attempts: int = 3) -> str:
@@ -149,7 +159,7 @@ def _percentile(sorted_values: list[float], pct: float) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Load-test a Contoso Travel scenario to seed traces."
+        description="Load-test a registered scenario to seed traces."
     )
     parser.add_argument("--scenario", required=True, choices=SCENARIOS)
     parser.add_argument(
@@ -162,7 +172,7 @@ def main() -> None:
         "--prompts",
         type=Path,
         default=None,
-        help="JSONL prompt source (default: sample_prompts.jsonl, else evaluation_data.jsonl).",
+        help="Override JSONL source (default: scenario-specific Contoso Benefits prompts, or the existing travel prompt file).",
     )
     parser.add_argument(
         "--no-telemetry",
@@ -171,12 +181,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    prompts_path = args.prompts or (
-        DEFAULT_PROMPTS if DEFAULT_PROMPTS.exists() else EVAL_PROMPTS
-    )
-    prompts = _load_prompts(prompts_path)
+    prompts, prompts_source = _select_prompts(args.scenario, args.prompts)
     if not prompts:
-        print(f"ERROR: no prompts found in {prompts_path}", file=sys.stderr)
+        print(f"ERROR: no prompts found in {prompts_source}", file=sys.stderr)
         sys.exit(1)
 
     telemetry_on = False if args.no_telemetry else _configure_telemetry()
@@ -184,7 +191,7 @@ def main() -> None:
 
     print("=" * 70)
     print(f"Load test - scenario {args.scenario}")
-    print(f"  prompts source : {prompts_path.name} ({len(prompts)} unique)")
+    print(f"  prompts source : {prompts_source} ({len(prompts)} unique)")
     print(f"  total requests : {args.total}")
     print(f"  concurrency    : {args.concurrency}")
     print(f"  telemetry      : {'on (App Insights)' if telemetry_on else 'off'}")

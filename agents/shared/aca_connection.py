@@ -212,6 +212,9 @@ def acr_build(image_repo: str, src_dir: Path | str, *, stage_data: bool = True) 
         AZ, "acr", "build",
         "--registry", acr,
         "--image", image_name,
+        # The CLI streams build logs through colorama, which encodes via the
+        # Windows console codec and dies on non-ASCII build output.
+        "--no-logs",
         "--platform", "linux/amd64",
         "--file", str(src_dir / "Dockerfile"),
         str(src_dir),
@@ -221,8 +224,18 @@ def acr_build(image_repo: str, src_dir: Path | str, *, stage_data: bool = True) 
     if result.returncode != 0:
         print(f"  ERROR: ACR build failed (exit {result.returncode}).", file=sys.stderr)
         sys.exit(1)
-    print(f"  Built and pushed: {full_ref}")
-    return full_ref
+    # --no-logs returns once the run is queued, so confirm the tag really landed.
+    for _ in range(60):
+        probe = subprocess.run(
+            [AZ, "acr", "repository", "show", "--name", acr, "--image", image_name],
+            capture_output=True, encoding="utf-8", errors="replace",
+        )
+        if probe.returncode == 0:
+            print(f"  Built and pushed: {full_ref}")
+            return full_ref
+        time.sleep(10)
+    print(f"  ERROR: {image_name} never appeared in {acr}.", file=sys.stderr)
+    sys.exit(1)
 
 
 def update_container_app(

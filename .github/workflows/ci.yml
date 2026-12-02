@@ -25,6 +25,9 @@ jobs:
           # --pre is required because azure-ai-agentserver-* pulls in
           # transitive pre-release deps (agent-framework-core rc, etc.).
           pip install --pre -r requirements.txt
+          pip install -r agents/benefits/tools/requirements.txt
+          # Scenario 08 fund API tests (the A2A tests skip unless a2a-sdk is installed).
+          pip install -r agents/asset_management/08_rfp_copilot/fund_api/requirements.txt httpx
 
       - name: Import all scenario + shared modules
         run: |
@@ -39,11 +42,17 @@ jobs:
               "agents.shared.redteam",
               "agents.shared.registry",
               "agents.shared.trace",
-              "agents.01_prompt_agent.scenario",
-              "agents.01_prompt_agent.agent_def",
-              "agents.02_langgraph_aca.scenario",
-              "agents.03_multi_agent.scenario",
-              "agents.04_hosted_agent.scenario",
+              "agents.travel.01_prompt_agent.scenario",
+              "agents.travel.01_prompt_agent.agent_def",
+              "agents.travel.02_langgraph_aca.scenario",
+              "agents.travel.03_multi_agent.scenario",
+              "agents.travel.04_hosted_agent.scenario",
+              "agents.benefits.common",
+              "agents.benefits.05_workflow.scenario",
+              "agents.benefits.06_l1_support.scenario",
+              "agents.benefits.07_service_review.scenario",
+              "agents.benefits.tools.server",
+              "agents.asset_management.08_rfp_copilot.scenario",
           ]
           for m in modules:
               importlib.import_module(m)
@@ -51,7 +60,7 @@ jobs:
           print("OK")
           PY
 
-      - name: Unit tests (shared search tools)
+      - name: Unit tests (shared tools and synthetic demos)
         run: |
           pip install pytest
           python -m pytest tests/ -q
@@ -71,6 +80,12 @@ jobs:
 
       - name: Compile main.bicep
         run: bicep build infra/main.bicep --outfile /tmp/main.json
+
+      - name: Compile standalone templates (deployed on top of the sandbox)
+        run: |
+          bicep build infra/scenarios/benefits-tools.bicep --outfile /tmp/benefits-tools.json
+          bicep build infra/scenarios/rfp-copilot.bicep --outfile /tmp/rfp-copilot.json
+          bicep build infra/scenarios/rfp-copilot-fallback.bicep --outfile /tmp/rfp-copilot-fallback.json
 
   gitleaks:
     name: Secret scan

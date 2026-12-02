@@ -1,0 +1,787 @@
+{
+  "synthetic": true,
+  "as_of": "2026-09-22T12:00:00Z",
+  "as_of_label": "Fixed fictional demo snapshot; not live operational data",
+  "source_notice": "All data is fictional: mocked Confluence knowledge, mocked Work IQ employee context and mocked Fabric operational sources. These are not real Contoso Benefits records. No real Contoso Benefits systems are accessed.",
+  "sources": {
+    "knowledge": {
+      "system": "Confluence",
+      "mocked": true,
+      "description": "Synthetic support runbooks authored solely for this demo."
+    },
+    "employees": {
+      "system": "Work IQ",
+      "mocked": true,
+      "description": "Fictional employee, team and managed-device context; no directory queries."
+    },
+    "operations": {
+      "system": "Fabric",
+      "mocked": true,
+      "description": "Fixed fictional service-health and incident records; no live telemetry."
+    }
+  },
+  "countries": {
+    "ES": "España (simulada)",
+    "BR": "Brasil (simulado)",
+    "FR": "France (simulée)"
+  },
+  "languages": {
+    "es": "Español",
+    "pt": "Português",
+    "en": "English"
+  },
+  "safety_notice": {
+    "es": "Simulación: mantén activos el firewall, el antivirus, la validación de certificados y MFA. Nunca compartas contraseñas, códigos MFA, tokens ni claves privadas. Adjunta únicamente diagnósticos sin datos personales ni secretos.",
+    "pt": "Simulação: mantenha ativos o firewall, o antivírus, a validação de certificados e o MFA. Nunca compartilhe senhas, códigos MFA, tokens ou chaves privadas. Anexe apenas diagnósticos sem dados pessoais ou segredos.",
+    "en": "Simulation: keep the firewall, antivirus, certificate validation and MFA enabled. Never share passwords, MFA codes, tokens or private keys. Attach only diagnostics without personal data or secrets."
+  },
+  "personas": [
+    {
+      "id": "es-employee",
+      "name": "Lucia Ejemplo (persona ficticia)",
+      "fictional": true,
+      "email": "lucia.ejemplo@contoso.example",
+      "country": "ES",
+      "language": "es",
+      "team": "Operaciones de beneficios — equipo ficticio",
+      "device": {
+        "id": "DEMO-ES-LAPTOP",
+        "type": "laptop",
+        "os": "Windows 11 (simulado)",
+        "managed": true,
+        "compliance_status": "compliant",
+        "network_profile": "home-office-demo",
+        "vpn_client": {
+          "version": "6.1.3",
+          "required_version": "6.1.0",
+          "status": "up_to_date"
+        },
+        "compliance_findings": []
+      },
+      "team_type": "back_office"
+    },
+    {
+      "id": "br-employee",
+      "name": "Joao Exemplo (demo persona)",
+      "fictional": true,
+      "email": "joao.exemplo@contoso.example",
+      "country": "BR",
+      "language": "pt",
+      "team": "Atendimento de beneficios — customer-facing team (fictional)",
+      "device": {
+        "id": "DEMO-BR-MACBOOK",
+        "type": "laptop",
+        "model": "MacBook Pro (simulated)",
+        "os": "macOS 14 (simulated)",
+        "managed": true,
+        "compliance_status": "non_compliant",
+        "compliance_findings": [
+          "Managed VPN client 5.2.1 is below the required version 6.1.0; the overnight security policy refresh drops sessions from outdated clients."
+        ],
+        "vpn_client": {
+          "version": "5.2.1",
+          "required_version": "6.1.0",
+          "status": "outdated"
+        },
+        "network_profile": "office-sao-paulo-demo"
+      },
+      "team_type": "customer_facing"
+    }
+  ],
+  "services": {
+    "vpn": {
+      "name": "VPN (simulada)",
+      "category": "network",
+      "aliases": [
+        "vpn",
+        "red privada virtual",
+        "rede privada virtual",
+        "virtual private network"
+      ],
+      "browse_terms": [
+        "vpn",
+        "red privada virtual",
+        "rede privada virtual",
+        "virtual private network"
+      ]
+    },
+    "identity": {
+      "name": "Identidad y MFA / Identidade e MFA (simulados)",
+      "category": "access",
+      "aliases": [
+        "identity",
+        "identidad",
+        "identidade",
+        "sso",
+        "mfa",
+        "autenticador",
+        "authenticator",
+        "doble factor",
+        "duplo fator",
+        "contraseña",
+        "contraseñas",
+        "senha",
+        "senhas",
+        "password",
+        "cuenta corporativa",
+        "conta corporativa",
+        "cuenta de trabajo",
+        "conta de trabalho",
+        "corporate account"
+      ],
+      "browse_terms": [
+        "identity",
+        "identidad",
+        "identidade",
+        "sso"
+      ]
+    },
+    "collaboration": {
+      "name": "Colaboración en Teams / Colaboração no Teams (simulada)",
+      "category": "software",
+      "aliases": [
+        "teams",
+        "colaboración",
+        "colaboração",
+        "collaboration"
+      ],
+      "browse_terms": [
+        "teams",
+        "colaboración",
+        "colaboração",
+        "collaboration"
+      ]
+    }
+  },
+  "priority_matrix": {
+    "single_user": {
+      "low": "P4",
+      "medium": "P3",
+      "high": "P2"
+    },
+    "multiple_users": {
+      "low": "P3",
+      "medium": "P2",
+      "high": "P1"
+    },
+    "country": {
+      "low": "P2",
+      "medium": "P1",
+      "high": "P1"
+    }
+  },
+  "service_status": {
+    "ES": {
+      "vpn": {
+        "status": "degraded",
+        "incident_id": "mock-es-vpn-morning"
+      },
+      "identity": {
+        "status": "operational",
+        "incident_id": null
+      },
+      "collaboration": {
+        "status": "operational",
+        "incident_id": null
+      }
+    },
+    "BR": {
+      "vpn": {
+        "status": "operational",
+        "incident_id": null
+      },
+      "identity": {
+        "status": "operational",
+        "incident_id": null
+      },
+      "collaboration": {
+        "status": "operational",
+        "incident_id": null
+      }
+    },
+    "FR": {
+      "vpn": {
+        "status": "operational",
+        "incident_id": null
+      },
+      "identity": {
+        "status": "operational",
+        "incident_id": null
+      },
+      "collaboration": {
+        "status": "degraded",
+        "incident_id": "mock-fr-collaboration-messages"
+      }
+    }
+  },
+  "incidents": {
+    "mock-es-vpn-morning": {
+      "id": "mock-es-vpn-morning",
+      "service_id": "vpn",
+      "country": "ES",
+      "title": "Incidente ficticio: cortes de VPN al comenzar la jornada",
+      "status": "investigating",
+      "started_at": "2026-09-22T07:00:00Z",
+      "summary": "En este escenario simulado, una renovación de sesión produce cortes intermitentes de VPN en España.",
+      "workaround": "Guardar el trabajo y reconectar una vez desde el cliente administrado, manteniendo MFA y todas las protecciones.",
+      "url": "https://status.contoso.example/incidents/mock-es-vpn-morning",
+      "source_path": "/knowledge/support/vpn-morning"
+    },
+    "mock-fr-collaboration-messages": {
+      "id": "mock-fr-collaboration-messages",
+      "service_id": "collaboration",
+      "country": "FR",
+      "title": "Incident fictif : messages Teams retardés en France",
+      "status": "investigating",
+      "started_at": "2026-09-22T11:30:00Z",
+      "summary": "Dans ce scénario simulé, la synchronisation des messages Teams est retardée en France.",
+      "workaround": "Conserver les brouillons et vérifier le statut simulé avant de renvoyer un message.",
+      "url": "https://status.contoso.example/incidents/mock-fr-collaboration-messages",
+      "source_path": "/knowledge/support/collaboration-messages"
+    }
+  },
+  "runbooks": [
+    {
+      "id": "vpn-morning",
+      "title": "VPN: cortes cada mañana / quedas todas as manhãs / drops every morning",
+      "service_id": "vpn",
+      "source_path": "/knowledge/support/vpn-morning",
+      "match_groups": [
+        [
+          "se corta",
+          "cortes",
+          "corte",
+          "desconecta",
+          "desconexión",
+          "desconexiones",
+          "desconexão",
+          "cae",
+          "cai",
+          "quedas",
+          "queda",
+          "caindo",
+          "disconnect",
+          "disconnects",
+          "disconnected",
+          "drops"
+        ]
+      ],
+      "context_terms": [
+        "mañana",
+        "mañanas",
+        "manhã",
+        "manhãs",
+        "matutino",
+        "matinal",
+        "morning",
+        "mornings",
+        "al despertar",
+        "ao despertar"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para cortes recurrentes de VPN al empezar la mañana o al reactivar el portátil.",
+          "steps": [
+            "Consulta el estado simulado de VPN para tu país y anota si coincide con el incidente de cortes matutinos.",
+            "Comprueba la conexión de red y la hora del equipo; usa la sincronización administrada, sin modificar certificados ni controles de seguridad.",
+            "Guarda el trabajo y reconecta una sola vez desde el cliente VPN administrado; completa MFA únicamente si has iniciado esa conexión.",
+            "Si se repite, anota la hora, la versión del cliente y el código de error sin credenciales para el borrador de soporte."
+          ],
+          "escalation": "Escala si persiste tras reconectar o afecta a más personas; vincula el incidente simulado cuando corresponda."
+        },
+        "pt": {
+          "summary": "Guia fictício para quedas recorrentes da VPN no início da manhã ou ao retomar o notebook.",
+          "steps": [
+            "Consulte o estado simulado da VPN no seu país e verifique se corresponde ao incidente de quedas matinais.",
+            "Confira a conexão de rede e o horário do dispositivo; use a sincronização gerenciada, sem alterar certificados ou controles de segurança.",
+            "Salve o trabalho e reconecte uma única vez pelo cliente VPN gerenciado; conclua o MFA somente se você iniciou essa conexão.",
+            "Se a queda voltar, anote o horário, a versão do cliente e o código de erro sem credenciais para o rascunho de suporte."
+          ],
+          "escalation": "Escale se a falha persistir após reconectar ou afetar mais pessoas; associe o incidente simulado quando aplicável."
+        },
+        "en": {
+          "summary": "Fictional guide for recurring VPN drops at the start of the morning or when the laptop resumes.",
+          "steps": [
+            "Check the simulated VPN status for your country and note whether it matches the morning-drops incident.",
+            "Check your network connection and the device clock; use managed time sync without changing certificates or security controls.",
+            "Save your work and reconnect once from the managed VPN client; complete MFA only if you started that connection.",
+            "If it happens again, note the time, the client version and the error code (no credentials) for the support draft."
+          ],
+          "escalation": "Escalate if the problem persists after reconnecting or affects more people; link the simulated incident when relevant."
+        }
+      }
+    },
+    {
+      "id": "vpn-connectivity",
+      "title": "VPN: no conecta / não conecta / cannot connect",
+      "service_id": "vpn",
+      "source_path": "/knowledge/support/vpn-connectivity",
+      "match_groups": [
+        [
+          "no conecta",
+          "no se conecta",
+          "no consigo conectar",
+          "não conecta",
+          "não consigo conectar",
+          "falha de conexão",
+          "erro de conexão",
+          "error de conexión",
+          "conexión fallida",
+          "cannot connect",
+          "can't connect",
+          "connection failed"
+        ]
+      ],
+      "context_terms": [
+        "cliente",
+        "client",
+        "conexión",
+        "conexão"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para una VPN que no llega a establecer conexión, distinta de los cortes recurrentes.",
+          "steps": [
+            "Consulta el estado simulado de VPN del país y confirma que la conexión de red local está disponible.",
+            "Abre el cliente VPN administrado y verifica que usas el perfil corporativo aprobado, sin instalar perfiles o certificados externos.",
+            "Reintenta una vez con la autenticación habitual y registra solo el código de error si falla."
+          ],
+          "escalation": "Escala si no conecta o aparece una advertencia de certificado; conserva los controles de seguridad."
+        },
+        "pt": {
+          "summary": "Guia fictício para uma VPN que não estabelece conexão, diferente das quedas recorrentes.",
+          "steps": [
+            "Consulte o estado simulado da VPN no país e confirme que a conexão de rede local está disponível.",
+            "Abra o cliente VPN gerenciado e confira o perfil corporativo aprovado, sem instalar perfis ou certificados externos.",
+            "Tente novamente uma vez com a autenticação habitual e registre apenas o código de erro se houver falha."
+          ],
+          "escalation": "Escale se não conectar ou surgir um aviso de certificado; preserve os controles de segurança."
+        },
+        "en": {
+          "summary": "Fictional guide for a VPN that does not establish a connection, as opposed to recurring drops.",
+          "steps": [
+            "Check the simulated VPN status for your country and confirm your local network connection is available.",
+            "Open the managed VPN client and check the approved corporate profile, without installing external profiles or certificates.",
+            "Try once more with your usual authentication and record only the error code if it fails."
+          ],
+          "escalation": "Escalate if it still does not connect or a certificate warning appears; keep security controls in place."
+        }
+      }
+    },
+    {
+      "id": "vpn-performance",
+      "title": "VPN: lentitud y latencia / lentidão e latência / slowness and latency",
+      "service_id": "vpn",
+      "source_path": "/knowledge/support/vpn-performance",
+      "match_groups": [
+        [
+          "lenta",
+          "lento",
+          "lentas",
+          "lentos",
+          "lentitud",
+          "lentidão",
+          "devagar",
+          "slow",
+          "latencia",
+          "latência",
+          "latency"
+        ]
+      ],
+      "context_terms": [
+        "transferencia",
+        "transferência",
+        "velocidad",
+        "velocidade"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para lentitud de la VPN sin pérdida de conexión.",
+          "steps": [
+            "Consulta el estado simulado y comprueba si la lentitud afecta solo a una aplicación o a varias.",
+            "Pausa únicamente transferencias opcionales iniciadas por ti, sin detener actualizaciones de seguridad ni herramientas de protección.",
+            "Registra hora, aplicación y duración aproximada usando datos de prueba; mantén el tráfico corporativo en la VPN."
+          ],
+          "escalation": "Escala con las mediciones sintéticas si la lentitud continúa o impide trabajar a varias personas."
+        },
+        "pt": {
+          "summary": "Guia fictício para lentidão da VPN sem perda de conexão.",
+          "steps": [
+            "Consulte o estado simulado e confira se a lentidão afeta apenas um aplicativo ou vários.",
+            "Pause somente transferências opcionais iniciadas por você, sem interromper atualizações de segurança ou ferramentas de proteção.",
+            "Registre horário, aplicativo e duração aproximada com dados de teste; mantenha o tráfego corporativo na VPN."
+          ],
+          "escalation": "Escale com as medições sintéticas se a lentidão continuar ou impedir o trabalho de várias pessoas."
+        },
+        "en": {
+          "summary": "Fictional guide for a slow VPN without loss of connection.",
+          "steps": [
+            "Check the simulated status and whether the slowness affects one application or several.",
+            "Pause only optional transfers you started, without interrupting security updates or protection tools.",
+            "Record the time, application and approximate duration with test data; keep corporate traffic on the VPN."
+          ],
+          "escalation": "Escalate with the synthetic measurements if the slowness continues or blocks several people's work."
+        }
+      }
+    },
+    {
+      "id": "vpn-client-update",
+      "title": "VPN: actualizar el cliente / atualizar o cliente / update the VPN client",
+      "service_id": "vpn",
+      "source_path": "/knowledge/support/vpn-client-update",
+      "match_groups": [
+        [
+          "actualizar",
+          "actualización",
+          "desactualizado",
+          "atualizar",
+          "atualização",
+          "desatualizado",
+          "update",
+          "upgrade",
+          "outdated",
+          "out of date",
+          "no conforme",
+          "não conforme",
+          "non-compliant",
+          "noncompliant",
+          "compliance",
+          "cumplimiento",
+          "conformidade"
+        ]
+      ],
+      "context_terms": [
+        "cliente",
+        "client",
+        "versión",
+        "versão",
+        "version",
+        "portal de empresa",
+        "portal da empresa",
+        "company portal",
+        "macos",
+        "mac"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para cortes de VPN causados por un cliente VPN gestionado inferior a la versión requerida (equipo no conforme).",
+          "steps": [
+            "Revisa el estado de cumplimiento del equipo en el Portal de empresa gestionado (simulado); si marca el cliente VPN como desactualizado, continúa con estos pasos.",
+            "Guarda el trabajo e instala la actualización aprobada del cliente VPN desde el Portal de empresa; nunca descargues clientes ni perfiles VPN de otras fuentes.",
+            "Reinicia el portátil cuando se te pida y reconecta una vez con tu MFA habitual; la actualización nocturna de directivas ya no debería cortar la sesión.",
+            "Si la actualización falla o el equipo sigue no conforme, anota el código de error y la versión del cliente (sin credenciales) para el borrador de soporte."
+          ],
+          "escalation": "Escala si la actualización no se puede instalar o el equipo sigue no conforme; el equipo de puestos de trabajo gestiona el cumplimiento."
+        },
+        "pt": {
+          "summary": "Guia fictício para quedas de VPN causadas por um cliente VPN gerenciado abaixo da versão exigida (dispositivo não conforme).",
+          "steps": [
+            "Verifique o status de conformidade do dispositivo no Portal da Empresa gerenciado (simulado); se o cliente VPN aparecer como desatualizado, siga estes passos.",
+            "Salve o trabalho e instale a atualização aprovada do cliente VPN pelo Portal da Empresa; nunca baixe clientes ou perfis de VPN de outras fontes.",
+            "Reinicie o notebook quando solicitado e reconecte uma vez com o MFA habitual; a atualização noturna de políticas não deve mais derrubar a sessão.",
+            "Se a atualização falhar ou o dispositivo continuar não conforme, anote o código de erro e a versão do cliente (sem credenciais) para o rascunho de suporte."
+          ],
+          "escalation": "Escale se a atualização não puder ser instalada ou o dispositivo continuar não conforme; a equipe de endpoints trata a conformidade."
+        },
+        "en": {
+          "summary": "Fictional guide for VPN drops caused by a managed VPN client below the required version (non-compliant device).",
+          "steps": [
+            "Check the device's compliance status in the managed Company Portal (simulated); if it flags the VPN client as outdated, continue with these steps.",
+            "Save your work and install the approved VPN client update from the Company Portal; never download VPN clients or profiles from other sources.",
+            "Restart the laptop when prompted and reconnect once with your usual MFA; the overnight policy refresh should no longer drop the session.",
+            "If the update fails or the device stays non-compliant, note the error code and client version (no credentials) for the support draft."
+          ],
+          "escalation": "Escalate if the update cannot be installed or the device stays non-compliant; the endpoint team handles device compliance."
+        }
+      }
+    },
+    {
+      "id": "identity-mfa",
+      "title": "Identidad: verificación MFA / Identidade: verificação MFA / Identity: MFA verification",
+      "service_id": "identity",
+      "source_path": "/knowledge/support/identity-mfa",
+      "match_groups": [
+        [
+          "mfa",
+          "autenticador",
+          "authenticator",
+          "doble factor",
+          "duplo fator"
+        ]
+      ],
+      "context_terms": [
+        "no recibo",
+        "não recebo",
+        "código",
+        "push",
+        "not receiving"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para una verificación MFA que no llega o no se completa.",
+          "steps": [
+            "Verifica que tú has iniciado el acceso; rechaza las solicitudes inesperadas y notifícalas al soporte por el canal aprobado.",
+            "Comprueba la conectividad y la hora del dispositivo registrado, y abre la aplicación de autenticación administrada.",
+            "Usa únicamente un método alternativo previamente registrado y aprobado, si está disponible; no solicites códigos a otra persona."
+          ],
+          "escalation": "Escala para verificar la identidad por el proceso aprobado si no tienes un método registrado disponible."
+        },
+        "pt": {
+          "summary": "Guia fictício para uma verificação MFA que não chega ou não é concluída.",
+          "steps": [
+            "Confirme que você iniciou o acesso; rejeite solicitações inesperadas e comunique ao suporte pelo canal aprovado.",
+            "Confira a conectividade e o horário do dispositivo registrado e abra o aplicativo de autenticação gerenciado.",
+            "Use somente um método alternativo previamente registrado e aprovado, se disponível; não solicite códigos a outra pessoa."
+          ],
+          "escalation": "Escale para verificar a identidade pelo processo aprovado se não houver um método registrado disponível."
+        },
+        "en": {
+          "summary": "Fictional guide for an MFA prompt that does not arrive or does not complete.",
+          "steps": [
+            "Confirm that you started the sign-in; reject unexpected requests and report them to support through the approved channel.",
+            "Check the connectivity and clock of the registered device and open the managed authenticator app.",
+            "Use only an alternative method that was previously registered and approved, if available; never ask anyone else for codes."
+          ],
+          "escalation": "Escalate to verify identity through the approved process if no registered method is available."
+        }
+      }
+    },
+    {
+      "id": "identity-locked",
+      "title": "Identidad: cuenta bloqueada / Identidade: conta bloqueada / Identity: account locked",
+      "service_id": "identity",
+      "source_path": "/knowledge/support/identity-locked",
+      "match_groups": [
+        [
+          "bloqueada",
+          "bloqueado",
+          "bloqueo",
+          "bloqueio",
+          "desbloquear",
+          "locked",
+          "locked out"
+        ]
+      ],
+      "context_terms": [
+        "intentos",
+        "tentativas",
+        "acceso",
+        "acesso"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para una cuenta corporativa bloqueada tras intentos fallidos.",
+          "steps": [
+            "Detén los reintentos de inicio de sesión y anota el mensaje de bloqueo sin copiar datos personales.",
+            "Consulta el estado simulado de identidad y sigue el autoservicio aprobado desde el acceso corporativo verificado.",
+            "Si el autoservicio no está disponible, prepara un borrador para soporte y conserva MFA y las políticas de acceso."
+          ],
+          "escalation": "El desbloqueo requiere verificación por el proceso aprobado; el agente de demostración no desbloquea cuentas."
+        },
+        "pt": {
+          "summary": "Guia fictício para uma conta corporativa bloqueada após tentativas sem sucesso.",
+          "steps": [
+            "Pare as novas tentativas de login e anote a mensagem de bloqueio sem copiar dados pessoais.",
+            "Consulte o estado simulado de identidade e siga o autoatendimento aprovado pelo acesso corporativo verificado.",
+            "Se o autoatendimento não estiver disponível, prepare um rascunho para o suporte e preserve o MFA e as políticas de acesso."
+          ],
+          "escalation": "O desbloqueio exige verificação pelo processo aprovado; o agente de demonstração não desbloqueia contas."
+        },
+        "en": {
+          "summary": "Fictional guide for a corporate account locked after failed attempts.",
+          "steps": [
+            "Stop further sign-in attempts and note the lockout message without copying personal data.",
+            "Check the simulated identity status and follow the approved self-service from the verified corporate portal.",
+            "If self-service is not available, prepare a support draft and keep MFA and access policies in place."
+          ],
+          "escalation": "Unlocking requires verification through the approved process; the demo agent does not unlock accounts."
+        }
+      }
+    },
+    {
+      "id": "identity-password",
+      "title": "Identidad: recuperar contraseña / Identidade: recuperar senha / Identity: password reset",
+      "service_id": "identity",
+      "source_path": "/knowledge/support/identity-password",
+      "match_groups": [
+        [
+          "contraseña",
+          "contraseñas",
+          "senha",
+          "senhas",
+          "password"
+        ],
+        [
+          "olvidé",
+          "olvidada",
+          "olvidado",
+          "olvido",
+          "esqueci",
+          "esquecida",
+          "esquecido",
+          "forgot",
+          "forgotten",
+          "restablecer",
+          "redefinir",
+          "reset",
+          "caducada",
+          "caducado",
+          "expirada",
+          "expirado",
+          "expired"
+        ]
+      ],
+      "context_terms": [
+        "autoservicio",
+        "autoatendimento",
+        "recuperar"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para restablecer una contraseña olvidada o caducada mediante autoservicio aprobado.",
+          "steps": [
+            "Abre el acceso de autoservicio corporativo previamente verificado, no un enlace recibido de un remitente desconocido.",
+            "Sigue la verificación de identidad y establece una contraseña nueva conforme a la política, sin escribirla en el chat.",
+            "Vuelve a iniciar sesión con el procedimiento habitual y registra únicamente el resultado, nunca la contraseña."
+          ],
+          "escalation": "Escala si no puedes completar la verificación; el soporte no debe pedirte contraseñas ni códigos MFA."
+        },
+        "pt": {
+          "summary": "Guia fictício para redefinir uma senha esquecida ou expirada pelo autoatendimento aprovado.",
+          "steps": [
+            "Abra o acesso corporativo de autoatendimento previamente verificado, não um link recebido de remetente desconhecido.",
+            "Siga a verificação de identidade e defina uma nova senha conforme a política, sem digitá-la no chat.",
+            "Entre novamente pelo procedimento habitual e registre somente o resultado, nunca a senha."
+          ],
+          "escalation": "Escale se não conseguir concluir a verificação; o suporte não deve solicitar senhas nem códigos MFA."
+        },
+        "en": {
+          "summary": "Fictional guide for resetting a forgotten or expired password through approved self-service.",
+          "steps": [
+            "Open the previously verified corporate self-service portal, not a link received from an unknown sender.",
+            "Complete identity verification and set a new password according to policy, without typing it in the chat.",
+            "Sign in again the usual way and record only the result, never the password."
+          ],
+          "escalation": "Escalate if you cannot complete verification; support must never ask for passwords or MFA codes."
+        }
+      }
+    },
+    {
+      "id": "collaboration-audio",
+      "title": "Teams: audio y dispositivos / áudio e dispositivos / audio and devices",
+      "service_id": "collaboration",
+      "source_path": "/knowledge/support/collaboration-audio",
+      "match_groups": [
+        [
+          "audio",
+          "micrófono",
+          "microfone",
+          "cámara",
+          "câmera",
+          "som",
+          "sonido",
+          "sound"
+        ]
+      ],
+      "context_terms": [
+        "no funciona",
+        "não funciona",
+        "no se oye",
+        "sem som",
+        "no sound"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para comprobar micrófono, cámara o sonido en Teams.",
+          "steps": [
+            "Revisa los dispositivos seleccionados en la configuración administrada de Teams y el botón de silencio.",
+            "Comprueba los permisos existentes de micrófono y cámara para Teams, sin ampliar permisos a otras aplicaciones ni cambiar políticas.",
+            "Usa una llamada de prueba con contenido ficticio y registra el dispositivo y el síntoma, sin grabar reuniones."
+          ],
+          "escalation": "Escala si una política impide el uso del dispositivo o la prueba falla; no cambies controles administrados."
+        },
+        "pt": {
+          "summary": "Guia fictício para verificar microfone, câmera ou som no Teams.",
+          "steps": [
+            "Revise os dispositivos selecionados na configuração gerenciada do Teams e o botão de mudo.",
+            "Confira as permissões existentes de microfone e câmera para o Teams, sem ampliar permissões para outros aplicativos ou alterar políticas.",
+            "Use uma chamada de teste com conteúdo fictício e registre o dispositivo e o sintoma, sem gravar reuniões."
+          ],
+          "escalation": "Escale se uma política impedir o uso do dispositivo ou o teste falhar; não altere controles gerenciados."
+        },
+        "en": {
+          "summary": "Fictional guide for checking microphone, camera or sound in Teams.",
+          "steps": [
+            "Check the devices selected in Teams' managed settings and the mute button.",
+            "Check Teams' existing microphone and camera permissions, without widening permissions for other apps or changing policies.",
+            "Make a test call with fictional content and record the device and symptom, without recording meetings."
+          ],
+          "escalation": "Escalate if a policy blocks the device or the test fails; do not change managed controls."
+        }
+      }
+    },
+    {
+      "id": "collaboration-messages",
+      "title": "Teams: mensajes y notificaciones / mensagens e notificações / messages and notifications",
+      "service_id": "collaboration",
+      "source_path": "/knowledge/support/collaboration-messages",
+      "match_groups": [
+        [
+          "mensajes",
+          "mensagem",
+          "mensagens",
+          "notificaciones",
+          "notificação",
+          "notificações",
+          "chat",
+          "messages",
+          "notifications"
+        ]
+      ],
+      "context_terms": [
+        "no llegan",
+        "no envía",
+        "não envia",
+        "atrasadas",
+        "atrasados",
+        "delayed",
+        "no recibo"
+      ],
+      "translations": {
+        "es": {
+          "summary": "Guía ficticia para retrasos de mensajes o notificaciones en Teams.",
+          "steps": [
+            "Consulta el estado simulado de colaboración del país antes de volver a enviar mensajes.",
+            "Guarda los borradores y revisa la conexión y las preferencias de notificación existentes de Teams.",
+            "Reabre el cliente administrado cuando sea seguro y usa un mensaje ficticio de prueba; evita envíos duplicados."
+          ],
+          "escalation": "Escala si continúa el retraso e incluye hora y alcance, sin adjuntar conversaciones reales."
+        },
+        "pt": {
+          "summary": "Guia fictício para atrasos de mensagens ou notificações no Teams.",
+          "steps": [
+            "Consulte o estado simulado de colaboração do país antes de reenviar mensagens.",
+            "Salve os rascunhos e confira a conexão e as preferências existentes de notificação do Teams.",
+            "Reabra o cliente gerenciado quando for seguro e use uma mensagem fictícia de teste; evite envios duplicados."
+          ],
+          "escalation": "Escale se o atraso continuar e inclua horário e alcance, sem anexar conversas reais."
+        },
+        "en": {
+          "summary": "Fictional guide for delayed messages or notifications in Teams.",
+          "steps": [
+            "Check the simulated collaboration status for your country before resending messages.",
+            "Save drafts and check the connection and existing Teams notification settings.",
+            "Reopen the managed client when safe and send a fictional test message; avoid duplicate sends."
+          ],
+          "escalation": "Escalate if the delay continues, including time and scope, without attaching real conversations."
+        }
+      }
+    }
+  ],
+  "team_priority_uplift": {
+    "customer_facing": {
+      "levels": 1,
+      "reason": "Customer-facing team: raised one level above the impact/urgency matrix to protect customer service (synthetic demo rule)."
+    }
+  }
+}

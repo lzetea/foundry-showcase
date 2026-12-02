@@ -1,0 +1,9 @@
+signal_id,country_code,country,topic,headline,source,published_on,signal_type
+SIG-2026-014,BR,Brazil,instant-payments,Ministry study proposes allowing meal-benefit credits to be settled over the national instant-payment rail instead of prefunded cards,Ministry of Labour consultation paper,2026-08-19,consultation
+SIG-2026-021,FR,France,meal-voucher reform,"Decree published in the Official Journal: higher daily cap, wider usage across food retail and full phase-out of paper meal vouchers",Official journal - decree,2026-09-30,enacted
+SIG-2026-009,IT,Italy,fee-cap,Procurement authority reopens the cap on merchant commissions for electronic meal vouchers,Public procurement authority notice,2026-07-30,consultation
+SIG-2026-018,BE,Belgium,digitisation,Social partners confirm the electronic-only mandate and add a 12-month unused-credit expiry rule,National labour council opinion,2026-08-22,binding-opinion
+SIG-2026-025,RO,Romania,indexation,Semi-annual indexation raises the meal-voucher face value in line with inflation,Ministry of Labour order,2026-09-01,enacted
+SIG-2026-011,ES,Spain,tax-exemption,Tax agency clarifies the daily exemption limit and tightens evidence requirements for remote workers,Tax agency binding ruling,2026-08-05,clarification
+SIG-2026-029,TR,Turkey,eligibility,Regulator restricts the merchant categories eligible to accept meal-card payments,Revenue administration communique,2026-09-02,enacted
+SIG-2026-007,CZ,Czechia,scheme-design,Finance ministry reviews the cash meal allowance that competes with the voucher scheme,Ministry of Finance discussion note,2026-07-18,consultation

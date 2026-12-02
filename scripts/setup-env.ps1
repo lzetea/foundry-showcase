@@ -107,6 +107,9 @@ if ($azdExists) {
             "AZURE_CONTAINER_REGISTRY_NAME"         = "ACR_NAME"
             "AZURE_SUBSCRIPTION_ID"                 = "AZURE_SUBSCRIPTION_ID"
             "AZURE_RESOURCE_GROUP"                  = "AZURE_RESOURCE_GROUP"
+            # Azure AI Search (Foundry IQ knowledge base) - scenario 01.
+            "AZURE_AI_SEARCH_ENDPOINT"              = "AZURE_AI_SEARCH_ENDPOINT"
+            "AZURE_AI_SEARCH_NAME"                  = "AZURE_AI_SEARCH_NAME"
             # Compute layer (APIM AI Gateway + Key Vault) — scenarios 02 & 03.
             "APIM_GATEWAY_URL"                      = "APIM_GATEWAY_URL"
             "APIM_OPENAI_GATEWAY_URL"               = "APIM_OPENAI_GATEWAY_URL"

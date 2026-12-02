@@ -1,0 +1,21 @@
+# --- Microsoft Agent Framework workflows (GA line) ---
+# Scenario 05 needs WorkflowBuilder + ctx.request_info + switch-case edge groups,
+# which land in the 1.1.0 GA packages. Scenario 03 stays on its own pinned
+# 1.0.0b* set on purpose - do not try to align the two.
+agent-framework-core==1.1.0
+
+# --- Calling the five Foundry hosted agents over their Responses endpoints ---
+openai>=1.109.1
+azure-identity>=1.25.1
+
+# --- Server ---
+fastapi==0.133.0
+uvicorn[standard]==0.41.0
+pydantic>=2.9,<3
+
+# --- Telemetry: exports the workflow spans to App Insights ---
+azure-monitor-opentelemetry==1.8.2
+
+# --- Data ---
+pandas==2.3.3
+python-dotenv==1.0.1

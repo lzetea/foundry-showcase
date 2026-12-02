@@ -1,0 +1,18 @@
+# Control-plane / local tooling for scenario 08 (the two container images pin their own).
+azure-ai-projects>=2.7.0
+azure-identity>=1.25
+azure-search-documents>=11.7.0b2
+python-dotenv>=1.0
+requests>=2.32
+msal>=1.31
+python-docx>=1.1
+fastapi==0.141.1
+uvicorn==0.53.0
+httpx>=0.28
+a2a-sdk[http-server]==1.1.2
+langchain==1.4.1
+langchain-openai==1.6.2
+langchain-azure-ai[opentelemetry]==1.2.10
+azure-monitor-opentelemetry>=1.8,<2
+opentelemetry-instrumentation-fastapi>=0.61b0
+pytest>=8

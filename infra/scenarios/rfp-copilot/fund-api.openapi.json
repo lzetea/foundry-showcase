@@ -1,0 +1,473 @@
+{
+  "components": {
+    "schemas": {
+      "ComplianceReview": {
+        "properties": {
+          "notes": {
+            "default": "",
+            "description": "Required disclosures or edits applied.",
+            "title": "Notes",
+            "type": "string"
+          },
+          "reviewer": {
+            "default": "woodgrove-compliance-reviewer",
+            "description": "Who or what performed the review.",
+            "title": "Reviewer",
+            "type": "string"
+          },
+          "status": {
+            "description": "Compliance review outcome, for example 'approved', 'approved_with_edits' or 'needs_changes'.",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ComplianceReview",
+        "type": "object"
+      },
+      "DraftSection": {
+        "properties": {
+          "answer": {
+            "description": "The drafted answer text.",
+            "title": "Answer",
+            "type": "string"
+          },
+          "question": {
+            "description": "The consultant's DDQ question.",
+            "title": "Question",
+            "type": "string"
+          },
+          "sources": {
+            "description": "Citations: document titles/URLs or system names used.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "title": "DraftSection",
+        "type": "object"
+      },
+      "RfpDraftRequest": {
+        "properties": {
+          "compliance_review": {
+            "$ref": "#/components/schemas/ComplianceReview",
+            "description": "Result of the compliance review, if performed.",
+            "nullable": true
+          },
+          "consultant": {
+            "description": "Consultant or prospect that issued the RFP/DDQ.",
+            "title": "Consultant",
+            "type": "string"
+          },
+          "fund_id": {
+            "description": "Fund identifier, for example HGE.",
+            "title": "Fund Id",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "description": "Optional key; retries with the same key return the same draft.",
+            "nullable": true,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "sections": {
+            "description": "Drafted question/answer sections.",
+            "items": {
+              "$ref": "#/components/schemas/DraftSection"
+            },
+            "minItems": 1,
+            "title": "Sections",
+            "type": "array"
+          },
+          "title": {
+            "description": "Short title for the draft.",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "consultant",
+          "fund_id",
+          "title",
+          "sections"
+        ],
+        "title": "RfpDraftRequest",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Synthetic system of record for the Woodgrove RFP/DDQ demo: fund reference data, performance, fees, holdings, investment team, and an RFP draft workspace. All data is fictional.",
+    "title": "Woodgrove Fund Data & RFP Workspace API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/firm": {
+      "get": {
+        "description": "Firm-level facts for RFP/DDQ answers: AUM, headcount, ownership, registrations and affiliates, as of the data date.",
+        "operationId": "get_firm_overview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Firm Overview",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Woodgrove Asset Management firm facts"
+      }
+    },
+    "/funds": {
+      "get": {
+        "description": "Returns fund id, name, affiliate, asset class, benchmark, inception date and AUM for every fund.",
+        "operationId": "list_funds",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Funds",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List funds available for RFP/DDQ responses"
+      }
+    },
+    "/funds/{fund_id}": {
+      "get": {
+        "description": "Strategy, objective, benchmark, vehicles, AUM, holdings count, active share, turnover and portfolio guidelines for one fund.",
+        "operationId": "get_fund_profile",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Fund Profile",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get a fund profile"
+      }
+    },
+    "/funds/{fund_id}/calendar-returns": {
+      "get": {
+        "description": "Calendar-year gross, net and benchmark returns since inception; partial years are flagged.",
+        "operationId": "get_calendar_year_returns",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Calendar Year Returns",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get calendar-year returns"
+      }
+    },
+    "/funds/{fund_id}/fees": {
+      "get": {
+        "description": "Management fees and net expense ratios by share class, plus the tiered separate-account schedule. Pass mandate_usd_mm to compute the effective annual fee for a separate-account mandate of that size.",
+        "operationId": "get_fund_fees",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Separate-account mandate size in USD millions.",
+            "in": "query",
+            "name": "mandate_usd_mm",
+            "required": false,
+            "schema": {
+              "description": "Separate-account mandate size in USD millions.",
+              "exclusiveMinimum": true,
+              "minimum": 0,
+              "nullable": true,
+              "title": "Mandate Usd Mm",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Fund Fees",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get share-class fees and the separate-account fee schedule"
+      }
+    },
+    "/funds/{fund_id}/holdings": {
+      "get": {
+        "description": "Top ten holdings and sector and region weights as of the data date.",
+        "operationId": "get_holdings_summary",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Holdings Summary",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get top holdings and sector/region weights"
+      }
+    },
+    "/funds/{fund_id}/performance": {
+      "get": {
+        "description": "Trailing 1, 3, 5, 10-year and since-inception returns, gross and net of fees, with benchmark and excess returns. Periods longer than one year are annualized. Always report net and gross together.",
+        "operationId": "get_fund_performance",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Fund Performance",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get trailing gross and net performance versus benchmark"
+      }
+    },
+    "/funds/{fund_id}/team": {
+      "get": {
+        "description": "Portfolio managers with experience and tenure, analyst headcount, and personnel changes in the last three years.",
+        "operationId": "get_investment_team",
+        "parameters": [
+          {
+            "description": "Fund identifier, for example HGE, LCP or SLG.",
+            "in": "path",
+            "name": "fund_id",
+            "required": true,
+            "schema": {
+              "description": "Fund identifier, for example HGE, LCP or SLG.",
+              "title": "Fund Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Investment Team",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get the investment team and recent personnel changes"
+      }
+    },
+    "/rfp-drafts": {
+      "get": {
+        "description": "Most recent drafts first.",
+        "operationId": "list_rfp_drafts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Rfp Drafts",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List recent RFP/DDQ drafts"
+      },
+      "post": {
+        "description": "Persists drafted DDQ answers as a new draft in the synthetic RFP workspace and returns its draft id. This is a write operation and requires human approval. Nothing is sent to the consultant.",
+        "operationId": "save_rfp_draft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RfpDraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Save Rfp Draft",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Save an RFP/DDQ draft to the RFP workspace (write)"
+      }
+    },
+    "/rfp-drafts/{draft_id}": {
+      "get": {
+        "description": "Returns a saved draft by its id, for example DDQ-DRAFT-0001.",
+        "operationId": "get_rfp_draft",
+        "parameters": [
+          {
+            "description": "Draft id, for example DDQ-DRAFT-0001.",
+            "in": "path",
+            "name": "draft_id",
+            "required": true,
+            "schema": {
+              "description": "Draft id, for example DDQ-DRAFT-0001.",
+              "title": "Draft Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Rfp Draft",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get a saved RFP/DDQ draft"
+      }
+    }
+  }
+}

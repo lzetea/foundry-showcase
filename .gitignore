@@ -1,5 +1,7 @@
 # Environment files
 .env
+.env.*
+!.env.sample
 
 # Python
 __pycache__/
@@ -9,11 +11,22 @@ dist/
 build/
 
 # Docker build artifacts staged into scenario src/ folders
-agents/02_langgraph_aca/src/data/
-agents/03_multi_agent/src/data/
+agents/travel/02_langgraph_aca/src/data/
+agents/travel/03_multi_agent/src/data/
+agents/benefits/05_workflow/src/data/
 
 # Local azd/Foundry cache for the scenario 04 hosted agent
-agents/04_hosted_agent/agent/.foundry/
+agents/travel/04_hosted_agent/agent/.foundry/
+
+# Shared bootstrap and data slices that agents/benefits/05_workflow/deploy_agents.py
+# copies into each hosted-agent build context (the source of truth is hosted/_common/)
+agents/benefits/05_workflow/hosted/*/hosting.py
+agents/benefits/05_workflow/hosted/*/knowledge.py
+agents/benefits/05_workflow/hosted/*/Dockerfile
+agents/benefits/05_workflow/hosted/*/requirements.txt
+agents/benefits/05_workflow/hosted/*/constraints.txt
+agents/benefits/05_workflow/hosted/*/data/
+!agents/benefits/05_workflow/hosted/_common/*
 
 # Compiled ARM template (regenerated from main.bicep on every `azd up`)
 infra/main.json
@@ -33,6 +46,13 @@ Thumbs.db
 # azd local state — contains subscription IDs, principal IDs, telemetry keys
 .azure/
 
-# Logs
+# Logs and scratch command output
 logs/
 *.log
+/_*.txt
+
+# Icons downloaded by the diagram renderers
+tools/diagrams/icon-cache/
+
+# Local state: synthetic demo drafts, tickets and reports, eval dumps, build contexts, archives
+.local/

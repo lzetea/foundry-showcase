@@ -1,0 +1,9 @@
+country_code,country,benefit_volume_eur_m,float_balance_eur_m,float_revenue_eur_m,merchants,employer_clients,employees,float_share_of_country_revenue_pct
+BR,Brazil,3900,148,31.2,410000,74000,7900000,62
+FR,France,2450,86,17.4,268000,61000,3100000,44
+IT,Italy,1180,39,7.8,142000,28000,1450000,38
+BE,Belgium,540,14,2.6,41000,19000,780000,29
+RO,Romania,760,21,4.3,58000,23000,1120000,47
+ES,Spain,690,19,3.6,63000,17000,640000,33
+TR,Turkey,410,11,2.9,72000,9000,880000,54
+CZ,Czechia,320,8,1.4,29000,11000,410000,26

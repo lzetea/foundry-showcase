@@ -5,11 +5,19 @@
 [![Bicep](https://img.shields.io/badge/IaC-Bicep%20%2B%20AVM-0078d4.svg)](infra/)
 [![CI](https://github.com/lzetea/foundry-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/lzetea/foundry-showcase/actions/workflows/ci.yml)
 
-A single Contoso Travel scenario implemented as four progressively richer agent
-architectures, all unified under the **Microsoft Foundry Control Plane** — stand
-up a Foundry environment in one `azd up` and explore its **agentic** (Prompt
-Agents, multi-agent, BYO via AI Gateway, Foundry-hosted) and **governance**
-(tracing, evals, red-teaming) capabilities end-to-end.
+Stand up a Microsoft Foundry environment in one `azd up` and explore its **agentic**
+(prompt agents, multi-agent workflows, bring-your-own agents behind an AI gateway,
+Foundry-hosted agents, Teams publishing, MCP and A2A) and **governance** (tracing,
+evaluations, red-teaming, Control Plane) capabilities end-to-end, through eight
+scenarios grouped in three use cases:
+
+| Use case | Scenarios | The question it answers |
+|----------|-----------|-------------------------|
+| [**Contoso Travel**](agents/travel/README.md) | 01–04 | Which agent architecture should I pick? One travel concierge, built four ways. |
+| [**Contoso Benefits**](agents/benefits/README.md) | 05–07 | What do agents look like across a back office? A regulatory workflow with a human gate, plus two Teams agents. |
+| [**Woodgrove Asset Management**](agents/asset_management/README.md) | 08 | How do agents from different platforms work together under governance? One Teams agent orchestrating MCP and A2A. |
+
+All companies, people and business data in this repository are **fictional**.
 
 > **Status — personal demo repo.** PoC defaults throughout (no private
 > networking, open APIM `/agents` gateway, Key Vault purge protection off,
@@ -21,7 +29,8 @@ Agents, multi-agent, BYO via AI Gateway, Foundry-hosted) and **governance**
 
 - [TL;DR](#tldr)
 - [What you get](#what-you-get)
-- [Scenarios](#scenarios)
+- [Architecture](#architecture)
+- [Use cases and scenarios](#use-cases-and-scenarios)
 - [Quick Start](#quick-start)
   - [Prerequisites](#1-prerequisites)
   - [Infrastructure](#2-infrastructure)
@@ -38,11 +47,11 @@ Agents, multi-agent, BYO via AI Gateway, Foundry-hosted) and **governance**
 ### TL;DR
 
 ```powershell
-git clone <repo> && cd demo-agent-observability
+git clone https://github.com/lzetea/foundry-showcase.git; cd foundry-showcase
 .\scripts\azd-prep.ps1 -EnvName foundry-demo -Location eastus2
 azd up                                            # provision the sandbox (~30-45 min with APIM)
 pip install -r requirements.txt; .\scripts\setup-env.ps1
-python -m agents.01_prompt_agent.create_and_invoke  # first agent, end-to-end
+python -m agents.travel.01_prompt_agent.create_and_invoke  # first agent, end-to-end
 ```
 
 > Deploying with an agent? Follow the deterministic runbook in
@@ -55,36 +64,97 @@ python -m agents.01_prompt_agent.create_and_invoke  # first agent, end-to-end
   observability (Application Insights + Log Analytics), an APIM AI Gateway, and
   compute (Container Apps, ACR, Key Vault, Cosmos DB, Azure AI Search). RBAC is
   pre-wired for your user and the agent runtimes.
-- **Four reference agents** on one Contoso Travel scenario, running
-  side-by-side so you compare architectures, not just frameworks — from a
-  Foundry-managed Prompt Agent to a Foundry-hosted container (full list in
-  [Scenarios](#scenarios)).
+- **Eight reference scenarios in three use cases** — from a Foundry-managed prompt
+  agent to a Foundry-hosted container, a declared multi-agent workflow graph with a
+  human approval gate, native Teams agents with synthetic business tools, and a
+  cross-platform MCP + A2A orchestration (full list in
+  [Use cases and scenarios](#use-cases-and-scenarios)).
 - **Governance wired identically for every agent** — tracing, evaluation
   (quality / safety / agentic), and red-teaming, driven by shared scripts in
   `agents/shared/` and surfaced in the same Foundry portal panes regardless of
   where the agent runs.
 
-### The three questions it answers
+### Questions it answers
 
 | Question | How the demo answers it |
 |----------|-------------------------|
-| **Which agent architecture should I pick?** | Run the same inputs through all four; compare traces and eval scores. |
+| **Which agent architecture should I pick?** | Run the same travel inputs through scenarios 01-04; compare traces and eval scores. |
 | **How do I bring a non-Foundry-native agent into the platform?** | Deploy LangGraph on ACA, front it with APIM as an **AI Gateway**, register it as a Foundry **project connection** in the Control Plane. |
 | **Do Foundry's built-in capabilities behave uniformly across architectures?** | The same trace / eval / red-team scripts target every scenario. |
+| **Can I follow a multi-agent run step by step?** | Scenario 05 declares its topology as a workflow graph, streams every executor transition to a UI, and emits matching workflow spans in the portal. |
+| **How do agents from different platforms interoperate under governance?** | Scenario 08: one Teams agent calls an MCP server generated by APIM and two agents over A2A through the Control Plane proxy, with approval-gated writes and versioned evaluations. |
 
-## Scenarios
+## Architecture
+
+![Architecture](docs/images/architecture.svg)
+
+The platform view above covers the sandbox and scenarios 01–05. Scenario 05 and
+scenario 08 have their own diagrams in their [use-case READMEs](#use-cases-and-scenarios).
+
+Editable source: [docs/architecture.drawio](docs/architecture.drawio) (draw.io / the
+VS Code Draw.io extension). `docs/images/architecture.svg` and `.png` are **generated**
+from it with `python tools/diagrams/drawio2svg.py` — edit the `.drawio` and re-render,
+never touch the images by hand.
+
+How to read it:
+
+- **Clients** run everything: `azd up` provisions the sandbox, `agents/shared/*`
+  drives every scenario, and the browser attaches to scenario 05's SSE workflow UI.
+- **Scenarios 02 / 03 / 05** are bring-your-own containers on ACA. Traffic reaches
+  them through APIM `/agents/<scenario>`, and their own model calls go back out
+  through APIM `/openai` — that round trip is what makes token quotas, semantic
+  caching and managed-identity passthrough apply to a non-Foundry-native agent.
+- **Scenarios 01 / 04** never touch the gateway: the shared scripts call the Foundry
+  project's Responses API directly, and the hosted agent reaches the model through
+  its own Entra agent identity.
+- **Governance is the same box for every scenario** — tracing, evaluation and
+  red-teaming hang off the Foundry project, and every hop lands in the same
+  Application Insights workspace.
+
+## Use cases and scenarios
+
+All scenarios share the same [governance harness](agents/shared/): tracing,
+evaluation and red-teaming are implemented **once** in `agents/shared/` and
+targeted at each scenario by name (`--scenario 01_prompt_agent` …
+`--scenario 08_rfp_copilot`).
+
+### Use case 1 — Contoso Travel: one problem, four architectures
+
+A fictional travel agency's concierge, implemented four ways over the same
+[Contoso Travel data](data/contoso-travel/). Overview: [agents/travel](agents/travel/README.md).
 
 | # | Scenario | Framework | Hosting | What it showcases |
 |---|----------|-----------|---------|-------------------|
-| **01** | [Prompt Agent](agents/01_prompt_agent) | Azure AI Projects Responses API + function tools | **Foundry-managed** | Simplest path — declarative instructions + tools, Foundry routes. |
-| **02** | [LangGraph on ACA via AI Gateway](agents/02_langgraph_aca) | LangGraph + `azure.ai.agentserver.langgraph` | **Azure Container Apps**, fronted by **APIM AI Gateway**, registered as a Foundry **project connection** | BYO agent → control-plane citizen. Token quotas, semantic cache, managed-identity passthrough, end-to-end tracing. |
-| **03** | [Multi-Agent (MAF)](agents/03_multi_agent) | Microsoft Agent Framework (agents-as-tools) | **Azure Container Apps** | A triage agent orchestrates flights / hotels / cars specialists + a budget-compliance validator. Illustrates multi-agent orchestration. |
-| **04** | [Foundry Hosted Agent](agents/04_hosted_agent) | Microsoft Agent Framework + `agent-framework-foundry-hosting` | **Foundry-hosted** (managed container + Entra agent identity) | Same containerized agent code as 02/03, but **Foundry builds and runs it** — no ACA, no APIM, no keys. The "vs bring-your-own-infrastructure" contrast. |
+| **01** | [Prompt Agent](agents/travel/01_prompt_agent) | Azure AI Projects Responses API — Foundry IQ + web search (all server-side) | **Foundry-managed** | Simplest path — a fully Foundry-managed agent grounded by **Foundry IQ** (bookable inventory + destination guides) and **web search** (live weather/advisories), all with citations. No client-side glue, so it works in the portal playground. |
+| **02** | [LangGraph on ACA via AI Gateway](agents/travel/02_langgraph_aca) | LangGraph + `azure.ai.agentserver.langgraph` | **Azure Container Apps**, fronted by **APIM AI Gateway**, registered as a Foundry **project connection** | BYO agent → control-plane citizen. Token quotas, semantic cache, managed-identity passthrough, end-to-end tracing. |
+| **03** | [Multi-Agent (MAF)](agents/travel/03_multi_agent) | Microsoft Agent Framework (agents-as-tools) | **Azure Container Apps** | A triage agent orchestrates flights / hotels / cars specialists + a budget-compliance validator. Illustrates multi-agent orchestration. |
+| **04** | [Foundry Hosted Agent](agents/travel/04_hosted_agent) | Microsoft Agent Framework + `agent-framework-foundry-hosting` | **Foundry-hosted** (managed container + Entra agent identity) | Same containerized agent code as 02/03, but **Foundry builds and runs it** — no ACA, no APIM, no keys. The "vs bring-your-own-infrastructure" contrast. |
 
-All four scenarios share the same Contoso Travel [data](data/contoso-travel/) and
-the same [shared utilities](agents/shared/). Tracing, evaluation and
-red-teaming are implemented **once** in `agents/shared/` and targeted at each
-scenario by name.
+### Use case 2 — Contoso Benefits: agents across the back office
+
+A fictional operator of employee meal and benefit vouchers in eight markets, with its own
+[synthetic dataset](data/contoso-benefits/). Overview: [agents/benefits](agents/benefits/README.md).
+Scenarios 06/07 share an authenticated [mock tool service](agents/benefits/tools/README.md)
+and use fixture-derived evaluation evidence rather than the travel questions.
+
+| # | Scenario | Framework | Hosting | What it showcases |
+|---|----------|-----------|---------|-------------------|
+| **05** | [Regulatory Change Desk](agents/benefits/05_workflow) | Microsoft Agent Framework **workflow graph** (`WorkflowBuilder`) | **Azure Container Apps**, fronted by **APIM AI Gateway**; five **Foundry hosted agents** | A declared graph rather than an LLM-decided one: fan-out to three analysts, deterministic fan-in scoring, a **human approval gate**, and a conditional branch. Ships a streaming UI so you can watch each executor fire, and emits `workflow.run` / `executor.process` / `edge_group.process` spans so you can walk the same run in the portal. [Architecture](docs/images/regulatory-desk.png). |
+| **06** | [L1 Support in Teams](agents/benefits/06_l1_support) | Native Foundry prompt agent + server-side MCP + optional Foundry IQ and Work IQ | **Foundry-managed**, publishable to **Teams/M365** | Spanish/Portuguese/English IT support, fictional persona/device context, cited synthetic runbooks, mock incidents and approval-gated mock ServiceNow tickets. |
+| **07** | [The time-stealer](agents/benefits/07_service_review) | Native Foundry prompt agent + deterministic KPI/report tools | **Foundry-managed**, publishable to **Teams/M365** | Synthetic monthly service KPIs, exact SLA calculations, a downloadable review pack and an approval-gated **simulated** Teams/Outlook distribution receipt. |
+
+### Use case 3 — Woodgrove Asset Management: interoperability
+
+A fictional multi-affiliate asset manager's RFP team, with its own
+[synthetic fund data and SharePoint content](data/woodgrove-am/). Scenario 08 runs in a
+dedicated Foundry project (`woodgrove-rfp-demo`) with its own standalone
+[infrastructure](infra/scenarios/rfp-copilot.bicep), [architecture](docs/images/architecture-rfp-copilot.png),
+[presenter runbook](agents/asset_management/08_rfp_copilot/RUNBOOK.md) and agent-target
+evaluations. Overview: [agents/asset_management](agents/asset_management/README.md).
+
+| # | Scenario | Framework | Hosting | What it showcases |
+|---|----------|-----------|---------|-------------------|
+| **08** | [Woodgrove RFP & DDQ Copilot](agents/asset_management/08_rfp_copilot) | Foundry prompt agents (orchestrator + compliance reviewer) + external **LangChain** agent | **Foundry-managed**, published to **Teams**; LangChain agent on **ACA** behind the Control Plane A2A proxy | One agent in Teams orchestrating **Foundry IQ over SharePoint**, an existing REST API exposed as an **MCP server by APIM**, and two agents over **A2A v1.0**, with approval-gated writes and v1-vs-v2 agent-target evaluations with custom evaluators. |
 
 ## Quick Start
 
@@ -144,7 +214,7 @@ the `standard` SKU with AAD auth and semantic search on; attach documents under
 ### 3. Deploy
 
 ```powershell
-cd demo-agent-observability
+cd foundry-showcase
 
 # 1. Prep the azd env from your az login
 .\scripts\azd-prep.ps1 -EnvName foundry-demo -Location eastus2
@@ -227,9 +297,9 @@ shared trace / evaluate / redteam scripts.
 
 | Step | Scenario 01 (Foundry-managed) | Scenarios 02 & 03 (ACA + APIM) |
 |------|-------------------------------|--------------------------------|
-| **Bootstrap** (once) | `python -m agents.01_prompt_agent.create_and_invoke` — creates (or version-bumps) the PromptAgent and runs three demo queries. | `python -m agents.<scenario>.deploy_and_register` — ACR build → ACA revision update (APIM env vars) → Foundry project connection → smoke test. |
+| **Bootstrap** (once) | `python -m agents.travel.01_prompt_agent.create_and_invoke` — creates (or version-bumps) the PromptAgent and runs three demo queries. | `python -m agents.travel.<scenario>.deploy_and_register` — ACR build → ACA revision update (APIM env vars) → Foundry project connection → smoke test. |
 | **Use** (repeatable, no mutation) | `python -m agents.shared.trace \| evaluate \| redteam --scenario <n>` — `build_handle()` reuses the **latest existing version**; never creates a new one. | `python -m agents.shared.trace \| evaluate \| redteam --scenario <n>` — `build_handle()` invokes the live APIM route; `AgentHandle.version` reflects the current ACA revision name. |
-| **Teardown** | `python -m agents.01_prompt_agent.cleanup` — `agents.delete(agent_name)` cascades every version. | `python -m agents.<scenario>.cleanup` — deletes the Foundry project connection and rolls the ACA app back to its placeholder image. The ACA app itself is left intact (it's owned by Bicep). |
+| **Teardown** | `python -m agents.travel.01_prompt_agent.cleanup` — `agents.delete(agent_name)` cascades every version. | `python -m agents.travel.<scenario>.cleanup` — deletes the Foundry project connection and rolls the ACA app back to its placeholder image. The ACA app itself is left intact (it's owned by Bicep). |
 
 > **Scenario 04 (Foundry-hosted)** doesn't use these scripts — Foundry builds and
 > versions it. Deploy with `azd deploy contoso-travel-hosted` (see the
@@ -246,11 +316,11 @@ shared trace / evaluate / redteam scripts.
 
 #### 01 — Prompt Agent (function tools)
 ```powershell
-python -m agents.01_prompt_agent.create_and_invoke     # create + smoke test
+python -m agents.travel.01_prompt_agent.create_and_invoke     # create + smoke test
 python -m agents.shared.trace    --scenario 01_prompt_agent
 python -m agents.shared.evaluate --scenario 01_prompt_agent
 python -m agents.shared.redteam  --scenario 01_prompt_agent
-python -m agents.01_prompt_agent.cleanup               # teardown
+python -m agents.travel.01_prompt_agent.cleanup               # teardown
 ```
 Registers a Foundry PromptAgent (`contoso-travel-prompt-agent`) with three
 `FunctionTool` declarations; the client dispatches `function_call` items against
@@ -258,11 +328,11 @@ the CSV data in `data/contoso-travel/` and feeds results back until done.
 
 #### 02 — LangGraph on ACA via APIM AI Gateway
 ```powershell
-python -m agents.02_langgraph_aca.deploy_and_register  # build + deploy + register
+python -m agents.travel.02_langgraph_aca.deploy_and_register  # build + deploy + register
 python -m agents.shared.trace    --scenario 02_langgraph_aca
 python -m agents.shared.evaluate --scenario 02_langgraph_aca
 python -m agents.shared.redteam  --scenario 02_langgraph_aca
-python -m agents.02_langgraph_aca.cleanup              # teardown
+python -m agents.travel.02_langgraph_aca.cleanup              # teardown
 ```
 Builds the LangGraph image in ACR, rolls it onto `ca-langgraph-agent` with APIM
 env wiring, and creates the connection `contoso-travel-langgraph-aca-endpoint`.
@@ -272,11 +342,11 @@ by `x-apim-request-id`.
 
 #### 03 — Multi-agent (MAF, agents-as-tools) on ACA
 ```powershell
-python -m agents.03_multi_agent.deploy_and_register
+python -m agents.travel.03_multi_agent.deploy_and_register
 python -m agents.shared.trace    --scenario 03_multi_agent
 python -m agents.shared.evaluate --scenario 03_multi_agent
 python -m agents.shared.redteam  --scenario 03_multi_agent
-python -m agents.03_multi_agent.cleanup
+python -m agents.travel.03_multi_agent.cleanup
 ```
 Same deploy shape as scenario 02, but the image runs a Microsoft Agent Framework
 system: a **triage** agent calls **flights**, **hotels**, **cars** specialists
@@ -296,65 +366,92 @@ The same containerized agent code as 02/03, but **Foundry hosts it**: `azd deplo
 remote-builds the image in ACR and publishes a versioned hosted agent that reaches
 the model via its managed identity — no APIM gateway, no keys. It's also wired for
 the **Agent Optimizer** (`azd ai agent eval generate` → `azd ai agent optimize`) —
-see [agents/04_hosted_agent](agents/04_hosted_agent).
+see [agents/travel/04_hosted_agent](agents/travel/04_hosted_agent).
+
+#### 05–07 — Contoso Benefits
+```powershell
+python -m agents.benefits.05_workflow.run_local --serve       # desk UI on http://localhost:8088
+python -m agents.shared.trace    --scenario 05_workflow
+python -m agents.benefits.06_l1_support.create_and_invoke --chat
+python -m agents.shared.evaluate --scenario 06_l1_support
+python -m agents.benefits.07_service_review.create_and_invoke --chat
+python -m agents.shared.redteam  --scenario 07_service_review
+```
+Scenario 05 deploys a knowledge base, five hosted agents and the desk app (see its
+[README](agents/benefits/05_workflow/README.md#deploy)); 06 and 07 need the
+[mock tool service](agents/benefits/tools/README.md) deployed and connected first, then
+publish to Teams from the Foundry portal.
+
+#### 08 — Woodgrove RFP & DDQ Copilot
+```powershell
+python -m agents.asset_management.08_rfp_copilot.deploy        # standalone infra + images
+python -m agents.asset_management.08_rfp_copilot.create_agents --esg
+python -m agents.asset_management.08_rfp_copilot.chat          # terminal fallback for Teams
+python -m agents.asset_management.08_rfp_copilot.evaluate      # v1 vs v2 agent-target evaluations
+```
+Needs its own virtual environment, a Microsoft 365 tenant for SharePoint and Teams,
+and the eight setup steps in its [README](agents/asset_management/08_rfp_copilot/README.md#setup-existing-sandbox).
 
 ## Project structure
 
 ```
-demo-agent-observability/
+foundry-showcase/
 ├── README.md                          # This file
-├── azure.yaml                         # azd service bindings
-├── requirements.txt                   # Python dependencies
+├── DEPLOY_AGENT.md                    # Deterministic deployment runbook (for humans or agents)
+├── azure.yaml                         # azd service bindings (scenario 04 hosted agent)
+├── requirements.txt                   # Python dependencies (shared harness + scenarios 01-07)
 ├── .env.sample
 │
-├── data/contoso-travel/               # Shared sample data (flights/hotels/cars CSVs)
-├── scripts/                           # azd-prep.ps1, setup-env.ps1, load-test.py (seed traces)
 ├── infra/
-│   ├── main.bicep
+│   ├── main.bicep                     # Sandbox foundation (azd up)
 │   ├── main.parameters.json
-│   └── modules/
-│       ├── ai-foundry.bicep           # Foundry account + project + RBAC
-│       ├── ai-search.bicep            # Azure AI Search + Foundry connection
-│       ├── compute-layer.bicep        # UAI + KV + Cosmos + ACA env + ACA apps + APIM
-│       └── apim-ai-gateway.bicep      # AI Gateway policies (/openai, /agents)
+│   ├── modules/
+│   │   ├── ai-foundry.bicep           # Foundry account + project + RBAC
+│   │   ├── ai-search.bicep            # Azure AI Search + Foundry connection
+│   │   ├── compute-layer.bicep        # UAI + KV + Cosmos + ACA env + ACA apps + APIM
+│   │   └── apim-ai-gateway.bicep      # AI Gateway policies (/openai, /agents)
+│   └── scenarios/                     # Standalone templates deployed on top of the sandbox
+│       ├── benefits-tools.bicep       # Scenarios 06/07 mock tool service (ACA + optional APIM API)
+│       ├── rfp-copilot.bicep          # Scenario 08 project, models, ACA apps, APIM MCP server
+│       ├── rfp-copilot-fallback.bicep # Scenario 08 optional second-region Foundry account
+│       └── rfp-copilot/               # OpenAPI contract imported by APIM
 │
-└── agents/
-    ├── shared/                        # Shared across all scenarios
-    │   ├── config.py                  # Clients + env
-    │   ├── tools.py                   # Travel search functions (scenario 01)
-    │   ├── aca_connection.py          # APIM client, ACA rollback, connection delete (02/03)
-    │   ├── eval_utils.py              # Quality / safety / agentic / redteam helpers
-    │   ├── registry.py                # Scenario → AgentHandle lookup
-    │   ├── trace.py                   # Unified tracing entrypoint
-    │   ├── evaluate.py                # Unified evaluation entrypoint
-    │   └── redteam.py                 # Unified red-team entrypoint
-    │
-    ├── 01_prompt_agent/               # Foundry-managed prompt agent
-    │   ├── agent_def.py               # Tool schemas + run_tool_loop
-    │   ├── create_and_invoke.py       # Bootstrap (bumps version)
-    │   ├── scenario.py                # Read-only adapter (latest version)
-    │   └── cleanup.py
-    │
-    ├── 02_langgraph_aca/              # LangGraph on ACA + APIM AI Gateway
-    │   ├── src/                       # Container image (agent_app.py + Dockerfile)
-    │   ├── deploy_and_register.py     # ACR build + ACA update + Foundry connection
-    │   ├── scenario.py                # Read-only adapter (APIM client)
-    │   └── cleanup.py                 # Delete connection + rollback ACA to placeholder
-    │
-    ├── 03_multi_agent/                # MAF multi-agent (agents-as-tools) on ACA + APIM AI Gateway
-    │   ├── src/                       # Container image (agent_app.py + Dockerfile)
-    │   ├── deploy_and_register.py
-    │   ├── scenario.py
-    │   └── cleanup.py
-    │
-    └── 04_hosted_agent/               # Foundry-hosted agent (managed container)
-        ├── agent/                     # Deployed unit: main.py, Dockerfile, agent.yaml
-        │   ├── main.py                # ResponsesHostServer + MAF agent + function tools (load_config)
-        │   ├── data/                  # Contoso flights/hotels/cars CSVs baked into the image
-        │   ├── instructions/          # Concierge system prompt (seeds the optimizer baseline)
-        │   └── .agent_configs/        # Agent Optimizer baseline (metadata.yaml + instructions.md)
-        ├── eval.yaml                  # Eval suite (azd ai agent eval generate)
-        └── scenario.py                # Harness handle (agent Responses endpoint + bearer token)
+├── data/
+│   ├── contoso-travel/                # Flights/hotels/cars CSVs, destination guides, eval set
+│   ├── contoso-benefits/              # Regulatory signals, exposure, knowledge docs, support + KPI fixtures
+│   └── woodgrove-am/                  # Funds, returns, DDQ eval set, SharePoint documents
+│
+├── agents/
+│   ├── shared/                        # Governance harness shared by every scenario
+│   │   ├── config.py                  # Clients + env
+│   │   ├── tools.py                   # Travel search functions (scenario 01)
+│   │   ├── aca_connection.py          # APIM client, ACA rollback, connection delete (02/03/05)
+│   │   ├── eval_utils.py              # Quality / safety / agentic / redteam helpers
+│   │   ├── registry.py                # Scenario id → use case → AgentHandle
+│   │   ├── trace.py                   # Unified tracing entrypoint
+│   │   ├── evaluate.py                # Unified evaluation entrypoint
+│   │   └── redteam.py                 # Unified red-team entrypoint
+│   │
+│   ├── travel/                        # Use case 1 — Contoso Travel
+│   │   ├── 01_prompt_agent/           # Foundry-managed prompt agent (Foundry IQ + web search)
+│   │   ├── 02_langgraph_aca/          # LangGraph on ACA + APIM AI Gateway (src/ = container image)
+│   │   ├── 03_multi_agent/            # MAF multi-agent on ACA + APIM AI Gateway
+│   │   └── 04_hosted_agent/           # Foundry-hosted agent (agent/ = azd deploy unit, eval.yaml, optimizer config)
+│   │
+│   ├── benefits/                      # Use case 2 — Contoso Benefits
+│   │   ├── common.py                  # Prompt-agent lifecycle for 06/07 (MCP approvals, Work IQ)
+│   │   ├── tools/                     # MCP mock tool service for 06/07 (server, store, deploy, setup)
+│   │   ├── 05_workflow/               # Regulatory Change Desk: workflow app (src/) + five hosted agents (hosted/)
+│   │   ├── 06_l1_support/             # L1 support agent for Teams
+│   │   └── 07_service_review/         # Service-review agent for Teams
+│   │
+│   └── asset_management/              # Use case 3 — Woodgrove Asset Management
+│       └── 08_rfp_copilot/            # RFP & DDQ copilot: MCP + A2A + Teams, own requirements and runbook
+│
+├── docs/                              # Editable .drawio sources + generated images/
+├── tools/diagrams/                    # drawio → self-contained SVG + PNG renderers
+├── scripts/                           # azd-prep.ps1, setup-env.ps1, load-test.py (seed traces)
+└── tests/                             # Offline tests (no cloud calls), run in CI
 ```
 
 ## Demo narrative
@@ -375,19 +472,29 @@ demo-agent-observability/
 4. **Agent-agnostic evaluation & red-teaming** — the same `evaluate` and
    `redteam --scenario <n>` run against all four, compared side-by-side in the
    portal.
+5. **From patterns to business processes** — Contoso Benefits: a declared
+   workflow that pauses for a human decision (05), then agents in Teams whose
+   writes need explicit approval and whose numbers come from deterministic tools
+   (06/07).
+6. **Interoperability under governance** — Woodgrove: one Teams agent orchestrates
+   SharePoint knowledge, an MCP server generated from a REST API and two agents over
+   A2A; block the third-party agent from the Control Plane and compare agent
+   versions with custom evaluators (08).
 
 **How `evaluate` works:** for each row of `evaluation_data.jsonl` it calls
 `handle.invoke(query)` inside an OTel span (exported to App Insights via
 `AIProjectInstrumentor`), then submits the `{query, response, context,
 ground_truth}` items to Foundry judges (quality + safety evaluators). This single
-code path works for all four scenarios — including 02/03, whose connection-backed
-identity can't be an `azure_ai_agent` eval target. In the portal, filter the
+code path works for all four travel scenarios — including 02/03, whose connection-backed
+identity can't be an `azure_ai_agent` eval target. Scenarios 06/07 swap in their own
+fixture-derived rows, and scenario 08 ships its own agent-target evaluation
+(`agents/asset_management/08_rfp_copilot/evaluate.py`). In the portal, filter the
 Tracing pane by `evaluation.run_name` to line each score up with the trace that
 produced it.
 
 **Red-teaming scope:** the server-side orchestrator targets Foundry-registered
 agent assets via `AzureAIAgentTarget(name, version)`, so it runs directly for
-scenarios **01** and **04**; **02/03** print a skip (connection-backed targets aren't supported
+scenarios **01**, **04**, **06**, **07** and **08**; **02/03/05** print a skip (connection-backed targets aren't supported
 yet — extend with [`azure-ai-evaluation.red_team.RedTeam`](https://learn.microsoft.com/azure/foundry/concepts/ai-red-teaming-agent)
 using `handle.invoke` as the callback target).
 

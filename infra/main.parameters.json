@@ -62,6 +62,12 @@
         "apimSecretsToKeyVault": {
             "value": "${APIM_SECRETS_TO_KEYVAULT=true}"
         },
+        "keyVaultPublicNetworkAccess": {
+            "value": "${KEY_VAULT_PUBLIC_NETWORK_ACCESS=Enabled}"
+        },
+        "modelCapacity": {
+            "value": "${AZURE_AI_MODEL_CAPACITY=10}"
+        },
         "apimTokenLimitTpm": {
             "value": "${APIM_TOKEN_LIMIT_TPM=100000}"
         },

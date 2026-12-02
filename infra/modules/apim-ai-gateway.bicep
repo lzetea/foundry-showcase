@@ -25,6 +25,9 @@ param mafAgentFqdn string = ''
 @description('LangGraph agent container FQDN. Empty disables the LangGraph route.')
 param langGraphAgentFqdn string = ''
 
+@description('Workflow agent container FQDN (scenario 05). Empty disables the workflow route.')
+param workflowAgentFqdn string = ''
+
 @description('Application Insights resource ID for the APIM logger.')
 param applicationInsightsResourceId string
 
@@ -133,6 +136,19 @@ resource langGraphBackend 'Microsoft.ApiManagement/service/backends@2024-06-01-p
   }
 }
 
+resource workflowBackend 'Microsoft.ApiManagement/service/backends@2024-06-01-preview' = if (!empty(workflowAgentFqdn)) {
+  parent: apim
+  name: 'workflow-agent'
+  properties: {
+    description: 'Workflow agent container app (scenario 05).'
+    url: 'https://${workflowAgentFqdn}'
+    protocol: 'http'
+  }
+}
+
+// True when at least one ACA agent route is enabled.
+var anyAgentRoute = !empty(mafAgentFqdn) || !empty(langGraphAgentFqdn) || !empty(workflowAgentFqdn)
+
 // ============================================================
 // APIs
 // ============================================================
@@ -179,11 +195,11 @@ resource openAiDiagnostic 'Microsoft.ApiManagement/service/apis/diagnostics@2024
 }
 
 // Agents API — fronts the ACA container apps.
-resource agentsApi 'Microsoft.ApiManagement/service/apis@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsApi 'Microsoft.ApiManagement/service/apis@2024-06-01-preview' = if (anyAgentRoute) {
   parent: apim
   name: 'agents'
   properties: {
-    displayName: 'Foundry Hosted Agents (MAF + LangGraph)'
+    displayName: 'Foundry Hosted Agents (MAF + LangGraph + Workflow)'
     description: 'Path-routed ingress for externally-hosted agents running on Azure Container Apps. Registered as Foundry assets.'
     path: 'agents'
     protocols: [ 'https' ]
@@ -192,15 +208,16 @@ resource agentsApi 'Microsoft.ApiManagement/service/apis@2024-06-01-preview' = i
 }
 
 // Typed operations matching the Azure Agent Server surface. We declare them for
-// both subroutes so Foundry can register operation-specific connections and APIM
+// every subroute so Foundry can register operation-specific connections and APIM
 // emits per-operation metrics. The policy handles backend dispatch from the path.
 var agentSubroutes = filter([
   { key: 'maf', hasFqdn: !empty(mafAgentFqdn) }
   { key: 'langgraph', hasFqdn: !empty(langGraphAgentFqdn) }
+  { key: 'workflow', hasFqdn: !empty(workflowAgentFqdn) }
 ], item => item.hasFqdn)
 
 @batchSize(1)
-resource agentsResponsesCreate 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsResponsesCreate 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (anyAgentRoute) {
   parent: agentsApi
   name: '${sub.key}-responses-create'
   properties: {
@@ -213,7 +230,7 @@ resource agentsResponsesCreate 'Microsoft.ApiManagement/service/apis/operations@
 }]
 
 @batchSize(1)
-resource agentsResponsesGet 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsResponsesGet 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (anyAgentRoute) {
   parent: agentsApi
   name: '${sub.key}-responses-get'
   properties: {
@@ -228,7 +245,7 @@ resource agentsResponsesGet 'Microsoft.ApiManagement/service/apis/operations@202
 }]
 
 @batchSize(1)
-resource agentsResponsesCancel 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsResponsesCancel 'Microsoft.ApiManagement/service/apis/operations@2024-06-01-preview' = [for sub in agentSubroutes: if (anyAgentRoute) {
   parent: agentsApi
   name: '${sub.key}-responses-cancel'
   properties: {
@@ -245,7 +262,7 @@ resource agentsResponsesCancel 'Microsoft.ApiManagement/service/apis/operations@
 // Optional AAD token validation for /agents. Injected into the policy at build time.
 var jwtPolicyFragment = empty(agentsJwtAudience) ? '' : '<validate-azure-ad-token tenant-id="${agentsJwtTenantId}" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Invalid or missing Entra ID token."><audiences><audience>${agentsJwtAudience}</audience></audiences></validate-azure-ad-token>'
 
-resource agentsPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-06-01-preview' = if (anyAgentRoute) {
   parent: agentsApi
   name: 'policy'
   properties: {
@@ -255,10 +272,11 @@ resource agentsPolicy 'Microsoft.ApiManagement/service/apis/policies@2024-06-01-
   dependsOn: [
     mafBackend
     langGraphBackend
+    workflowBackend
   ]
 }
 
-resource agentsDiagnostic 'Microsoft.ApiManagement/service/apis/diagnostics@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsDiagnostic 'Microsoft.ApiManagement/service/apis/diagnostics@2024-06-01-preview' = if (anyAgentRoute) {
   parent: agentsApi
   name: 'applicationinsights'
   properties: {
@@ -275,7 +293,7 @@ resource agentsDiagnostic 'Microsoft.ApiManagement/service/apis/diagnostics@2024
 // ============================================================
 // Product + subscription (for Foundry to call /agents/*)
 // ============================================================
-resource agentsProduct 'Microsoft.ApiManagement/service/products@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsProduct 'Microsoft.ApiManagement/service/products@2024-06-01-preview' = if (anyAgentRoute) {
   parent: apim
   name: agentsProductName
   properties: {
@@ -287,7 +305,7 @@ resource agentsProduct 'Microsoft.ApiManagement/service/products@2024-06-01-prev
   }
 }
 
-resource agentsProductApi 'Microsoft.ApiManagement/service/products/apiLinks@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsProductApi 'Microsoft.ApiManagement/service/products/apiLinks@2024-06-01-preview' = if (anyAgentRoute) {
   parent: agentsProduct
   name: 'agents-api-link'
   properties: {
@@ -316,7 +334,7 @@ resource openAiProductApi 'Microsoft.ApiManagement/service/products/apiLinks@202
 }
 
 // A stable subscription for each product so the outputs are deterministic.
-resource agentsSubscription 'Microsoft.ApiManagement/service/subscriptions@2024-06-01-preview' = if (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) {
+resource agentsSubscription 'Microsoft.ApiManagement/service/subscriptions@2024-06-01-preview' = if (anyAgentRoute) {
   parent: apim
   name: 'foundry-agents-sub'
   properties: {
@@ -356,7 +374,7 @@ resource openAiKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-07-01' = if (!e
   }
 }
 
-resource agentsKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-07-01' = if (!empty(keyVaultName) && (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn))) {
+resource agentsKeySecret 'Microsoft.KeyVault/vaults/secrets@2023-07-01' = if (!empty(keyVaultName) && anyAgentRoute) {
   parent: keyVault
   name: 'apim-agents-sub-key'
   properties: {
@@ -380,11 +398,14 @@ output mafAgentApimUrl string = !empty(mafAgentFqdn) ? 'https://${apim.propertie
 @description('Full URL to register in Foundry for the LangGraph agent.')
 output langGraphAgentApimUrl string = !empty(langGraphAgentFqdn) ? 'https://${apim.properties.hostnameConfigurations[0].hostName}/agents/langgraph' : ''
 
+@description('Full URL to register in Foundry for the workflow agent (scenario 05).')
+output workflowAgentApimUrl string = !empty(workflowAgentFqdn) ? 'https://${apim.properties.hostnameConfigurations[0].hostName}/agents/workflow' : ''
+
 @description('Azure OpenAI surface URL (for container apps and external callers).')
 output openAiGatewayUrl string = 'https://${apim.properties.hostnameConfigurations[0].hostName}/openai'
 
 @description('Resource ID of the agents subscription (used to fetch the subscription key).')
-output agentsSubscriptionResourceId string = !empty(mafAgentFqdn) || !empty(langGraphAgentFqdn) ? agentsSubscription.id : ''
+output agentsSubscriptionResourceId string = anyAgentRoute ? agentsSubscription.id : ''
 
 @description('Resource ID of the OpenAI subscription (used to fetch the subscription key).')
 output openAiSubscriptionResourceId string = openAiSubscription.id
@@ -393,4 +414,4 @@ output openAiSubscriptionResourceId string = openAiSubscription.id
 output openAiKeySecretName string = !empty(keyVaultName) ? openAiKeySecret.name : ''
 
 @description('Name of the KV secret holding the agents APIM subscription key. Empty when keyVaultName is not set or no agents are deployed.')
-output agentsKeySecretName string = !empty(keyVaultName) && (!empty(mafAgentFqdn) || !empty(langGraphAgentFqdn)) ? agentsKeySecret.name : ''
+output agentsKeySecretName string = !empty(keyVaultName) && anyAgentRoute ? agentsKeySecret.name : ''

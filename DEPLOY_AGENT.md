@@ -23,7 +23,9 @@
 5. **Stop at the first failed gate.** Report the exact error and the failure
    branch you are taking. Ask the operator before improvising a fix that
    changes infrastructure.
-6. All paths below are relative to `demo-agent-observability/`. `cd` there first.
+6. All paths below are relative to the repository root (`foundry-showcase/`). `cd` there first.
+7. This runbook deploys the sandbox and the Contoso Travel scenarios 01–04. The
+   other use cases deploy on top of it; see [Phase 9](#phase-9--optional-other-use-cases).
 
 ---
 
@@ -82,7 +84,7 @@ az cognitiveservices usage list --location <region> -o table
 ## Phase 2 — Environment prep
 
 ```powershell
-cd demo-agent-observability
+cd foundry-showcase
 .\scripts\azd-prep.ps1 -EnvName <env-name> -Location <region>
 ```
 
@@ -172,7 +174,7 @@ module failed in Phase 4 — inspect `azd` logs.
 Run the simplest Foundry-managed scenario first; it has no ACA/APIM dependency.
 
 ```powershell
-python -m agents.01_prompt_agent.create_and_invoke
+python -m agents.travel.01_prompt_agent.create_and_invoke
 ```
 
 **Gate 6:** Expect three demo queries to return `output_text`. On auth errors,
@@ -186,8 +188,8 @@ confirm `AZURE_AI_PROJECT_ENDPOINT` and that RBAC propagation has completed
 Each ACA scenario starts on a placeholder image until its register script runs.
 
 ```powershell
-python -m agents.02_langgraph_aca.deploy_and_register
-python -m agents.03_multi_agent.deploy_and_register
+python -m agents.travel.02_langgraph_aca.deploy_and_register
+python -m agents.travel.03_multi_agent.deploy_and_register
 ```
 
 Each script: builds the image in ACR → rolls the ACA revision with APIM env
@@ -257,14 +259,29 @@ azd ai agent optimize apply --candidate <id>; azd deploy contoso-travel-hosted
 
 ---
 
+## Phase 9 — Optional: other use cases
+
+Only on explicit operator request. Each builds on the sandbox from Phases 1–6 and
+has its own ordered steps, gates and prerequisites:
+
+| Use case | Scenarios | Deployment steps | Extra prerequisites |
+|----------|-----------|------------------|---------------------|
+| Contoso Benefits | 05 | [05_workflow/README.md#deploy](agents/benefits/05_workflow/README.md#deploy) | None beyond the sandbox |
+| Contoso Benefits | 06, 07 | [tools/README.md](agents/benefits/tools/README.md) | A random `CONTOSO_MOCK_API_KEY`; Teams publishing permissions |
+| Woodgrove Asset Management | 08 | [08_rfp_copilot/README.md#setup-existing-sandbox](agents/asset_management/08_rfp_copilot/README.md#setup-existing-sandbox) | A dedicated virtual environment; a Microsoft 365 tenant with SharePoint and Teams; portal steps |
+
+Treat each step as a gate: stop at the first failure and report it.
+
+---
+
 ## Teardown (destructive — confirm first)
 
 **Per-scenario rollback** (reverses Phase 7, leaves infra intact):
 
 ```powershell
-python -m agents.02_langgraph_aca.cleanup
-python -m agents.03_multi_agent.cleanup
-python -m agents.01_prompt_agent.cleanup
+python -m agents.travel.02_langgraph_aca.cleanup
+python -m agents.travel.03_multi_agent.cleanup
+python -m agents.travel.01_prompt_agent.cleanup
 # 04 hosted agent: delete the agent version in the Foundry portal, or run
 # `azd down` to tear down the whole environment (destructive).
 ```

@@ -6,6 +6,11 @@ azure-identity>=1.25.1
 azure-keyvault-secrets>=4.8.0
 python-dotenv==1.0.1
 
+# Foundry IQ knowledge base (scenario 01): build the search index / knowledge
+# source / knowledge base, and create the RemoteTool project connection (ARM).
+azure-search-documents>=11.7.0b2
+requests>=2.31
+
 # Observability
 # Pins relaxed to satisfy langchain-azure-ai[opentelemetry]==1.1.0b1
 # (requires opentelemetry-api>=1.37) and azure-ai-agentserver-* (requires
@@ -24,8 +29,8 @@ azure-ai-agentserver-agentframework==1.0.0b17
 # Hosted Agents — LangGraph
 # These are control-plane / local-dev deps only. The LangGraph and MAF *container
 # images* pin their own, intentionally independent LangChain versions in
-# agents/02_langgraph_aca/src/requirements.txt and
-# agents/03_multi_agent/src/requirements.txt — those are the authoritative,
+# agents/travel/02_langgraph_aca/src/requirements.txt and
+# agents/travel/03_multi_agent/src/requirements.txt — those are the authoritative,
 # tested runtime pins. The specifiers below only need to satisfy the agentserver
 # and observability packages the shared scripts import; LangChain is pulled in
 # transitively and is not imported directly by any locally-run module.

@@ -1,0 +1,190 @@
+{
+  "_disclaimer": "Entirely fictional demo data. Woodgrove Asset Management, its affiliates, funds, people, holdings and figures do not exist. Benchmarks are synthetic series, not index-provider data.",
+  "as_of": "2026-06-30",
+  "firm": {
+    "name": "Woodgrove Asset Management",
+    "short_name": "Woodgrove",
+    "headquarters": "New York, NY",
+    "founded": 1998,
+    "firm_aum_usd_bn": 412.6,
+    "employees": 1840,
+    "investment_professionals": 395,
+    "ownership": "Wholly owned subsidiary of the fictional Woodgrove Financial Group; affiliates retain investment autonomy under a multi-affiliate model.",
+    "registrations": ["SEC-registered investment adviser (fictional)", "GIPS-compliant firm claim for all affiliates (fictional)"],
+    "affiliates": [
+      {"id": "harborview", "name": "Harborview Capital", "focus": "Global and international equity", "city": "New York, NY", "aum_usd_bn": 96.4},
+      {"id": "lakeshore", "name": "Lakeshore Fixed Income", "focus": "Core, core plus and multi-sector fixed income", "city": "Chicago, IL", "aum_usd_bn": 188.2},
+      {"id": "summit-ridge", "name": "Summit Ridge Investors", "focus": "US growth equity", "city": "San Francisco, CA", "aum_usd_bn": 71.5}
+    ]
+  },
+  "funds": [
+    {
+      "fund_id": "HGE",
+      "name": "Harborview Global Equity Fund",
+      "affiliate": "Harborview Capital",
+      "asset_class": "Equity",
+      "strategy": "Global all-cap equity, quality growth at a reasonable price",
+      "objective": "Long-term capital appreciation",
+      "benchmark": "Global Equity Benchmark (synthetic ACWI-style series)",
+      "inception_date": "2014-07-01",
+      "fund_aum_usd_mm": 4820,
+      "strategy_aum_usd_mm": 11600,
+      "vehicles": ["Mutual fund", "Collective investment trust", "Separate account"],
+      "number_of_holdings": 62,
+      "active_share_pct": 88.4,
+      "tracking_error_target_pct": "4-6",
+      "turnover_pct_trailing_12m": 21,
+      "share_classes": [
+        {"class": "Y", "management_fee_pct": 0.70, "net_expense_ratio_pct": 0.85, "minimum_investment_usd": 100000},
+        {"class": "N", "management_fee_pct": 0.70, "net_expense_ratio_pct": 0.80, "minimum_investment_usd": 1000000},
+        {"class": "A", "management_fee_pct": 0.70, "net_expense_ratio_pct": 1.10, "minimum_investment_usd": 2500, "12b1_fee_pct": 0.25}
+      ],
+      "separate_account_fee_schedule": {
+        "minimum_account_usd_mm": 50,
+        "tiers": [
+          {"from_usd_mm": 0, "to_usd_mm": 50, "fee_pct": 0.65},
+          {"from_usd_mm": 50, "to_usd_mm": 100, "fee_pct": 0.55},
+          {"from_usd_mm": 100, "to_usd_mm": 200, "fee_pct": 0.45},
+          {"from_usd_mm": 200, "to_usd_mm": null, "fee_pct": 0.40}
+        ]
+      },
+      "net_expense_ratio_for_net_returns_pct": 0.85,
+      "net_of_fee_basis": "Net returns are net of the Y share class net expense ratio (0.85% per year).",
+      "team": {
+        "portfolio_managers": [
+          {"name": "Elena Marsh, CFA", "role": "Lead portfolio manager", "industry_years": 18, "firm_start_year": 2015},
+          {"name": "David Okafor", "role": "Co-portfolio manager", "industry_years": 14, "firm_start_year": 2016}
+        ],
+        "dedicated_analysts": 9,
+        "changes_last_3_years": [
+          {"date": "2024-03-01", "change": "Co-PM Ryan Patel retired after a planned 12-month transition; David Okafor promoted from senior analyst to co-PM."},
+          {"date": "2025-09-15", "change": "Two healthcare and technology analysts added to the global research team."}
+        ]
+      },
+      "top_holdings": [
+        {"name": "Contoso Semiconductor", "sector": "Information Technology", "country": "United States", "weight_pct": 4.1},
+        {"name": "Fabrikam Health", "sector": "Health Care", "country": "Switzerland", "weight_pct": 3.6},
+        {"name": "Fabrikam Logistics", "sector": "Industrials", "country": "Germany", "weight_pct": 3.2},
+        {"name": "Humongous Insurance", "sector": "Financials", "country": "United Kingdom", "weight_pct": 3.0},
+        {"name": "Litware Software", "sector": "Information Technology", "country": "United States", "weight_pct": 2.9},
+        {"name": "Tailspin Energy Systems", "sector": "Industrials", "country": "France", "weight_pct": 2.7},
+        {"name": "Proseware Payments", "sector": "Financials", "country": "Netherlands", "weight_pct": 2.6},
+        {"name": "Adventure Works Outdoor", "sector": "Consumer Discretionary", "country": "Japan", "weight_pct": 2.4},
+        {"name": "Wide World Importers", "sector": "Consumer Staples", "country": "United States", "weight_pct": 2.3},
+        {"name": "Alpine Ski House Resorts", "sector": "Consumer Discretionary", "country": "Canada", "weight_pct": 2.1}
+      ],
+      "sector_weights_pct": {"Information Technology": 22.5, "Health Care": 14.8, "Financials": 15.2, "Industrials": 13.9, "Consumer Discretionary": 10.6, "Consumer Staples": 7.1, "Communication Services": 6.4, "Materials": 4.2, "Energy": 2.3, "Utilities": 1.2, "Cash": 1.8},
+      "region_weights_pct": {"North America": 58.2, "Europe ex UK": 17.4, "United Kingdom": 6.1, "Japan": 7.3, "Asia Pacific ex Japan": 5.6, "Emerging Markets": 3.6, "Cash": 1.8}
+    },
+    {
+      "fund_id": "LCP",
+      "name": "Lakeshore Core Plus Bond Fund",
+      "affiliate": "Lakeshore Fixed Income",
+      "asset_class": "Fixed Income",
+      "strategy": "US core plus fixed income with opportunistic out-of-benchmark sectors",
+      "objective": "Total return from current income and capital appreciation",
+      "benchmark": "US Aggregate Bond Benchmark (synthetic series)",
+      "inception_date": "2014-07-01",
+      "fund_aum_usd_mm": 7350,
+      "strategy_aum_usd_mm": 22400,
+      "vehicles": ["Mutual fund", "Collective investment trust", "Separate account"],
+      "number_of_holdings": 1140,
+      "duration_band": "Benchmark duration +/- 1 year",
+      "out_of_benchmark_limits_pct": {"high_yield": 15, "emerging_markets_debt": 10, "non_usd": 10},
+      "turnover_pct_trailing_12m": 64,
+      "share_classes": [
+        {"class": "Y", "management_fee_pct": 0.40, "net_expense_ratio_pct": 0.49, "minimum_investment_usd": 100000},
+        {"class": "N", "management_fee_pct": 0.40, "net_expense_ratio_pct": 0.44, "minimum_investment_usd": 1000000},
+        {"class": "A", "management_fee_pct": 0.40, "net_expense_ratio_pct": 0.74, "minimum_investment_usd": 2500, "12b1_fee_pct": 0.25}
+      ],
+      "separate_account_fee_schedule": {
+        "minimum_account_usd_mm": 75,
+        "tiers": [
+          {"from_usd_mm": 0, "to_usd_mm": 100, "fee_pct": 0.30},
+          {"from_usd_mm": 100, "to_usd_mm": 250, "fee_pct": 0.25},
+          {"from_usd_mm": 250, "to_usd_mm": null, "fee_pct": 0.20}
+        ]
+      },
+      "net_expense_ratio_for_net_returns_pct": 0.49,
+      "net_of_fee_basis": "Net returns are net of the Y share class net expense ratio (0.49% per year).",
+      "team": {
+        "portfolio_managers": [
+          {"name": "Marcus Chen, CFA", "role": "Lead portfolio manager", "industry_years": 22, "firm_start_year": 2011},
+          {"name": "Priya Raman", "role": "Co-portfolio manager", "industry_years": 12, "firm_start_year": 2019}
+        ],
+        "dedicated_analysts": 14,
+        "changes_last_3_years": [
+          {"date": "2023-11-01", "change": "Head of securitized credit research hired from a peer firm."}
+        ]
+      },
+      "top_holdings": [
+        {"name": "US Treasury Note 4.25% 2031", "sector": "Treasury", "country": "United States", "weight_pct": 3.8},
+        {"name": "FNMA 30Y 5.0% TBA", "sector": "Agency MBS", "country": "United States", "weight_pct": 3.1},
+        {"name": "US Treasury Bond 4.5% 2054", "sector": "Treasury", "country": "United States", "weight_pct": 2.6},
+        {"name": "GNMA 30Y 5.5%", "sector": "Agency MBS", "country": "United States", "weight_pct": 2.2},
+        {"name": "Humongous Insurance 5.1% 2033", "sector": "Investment Grade Credit", "country": "United Kingdom", "weight_pct": 1.4},
+        {"name": "Contoso Semiconductor 4.8% 2032", "sector": "Investment Grade Credit", "country": "United States", "weight_pct": 1.2},
+        {"name": "Fabrikam Logistics 6.25% 2030", "sector": "High Yield", "country": "Germany", "weight_pct": 0.9},
+        {"name": "Tailspin Energy 5.6% 2034", "sector": "Investment Grade Credit", "country": "France", "weight_pct": 0.9},
+        {"name": "Fabrikam CLO 2025-1 AAA", "sector": "Securitized", "country": "United States", "weight_pct": 0.8},
+        {"name": "Republic of Contosia 6.0% 2035", "sector": "Emerging Markets Debt", "country": "Contosia (fictional)", "weight_pct": 0.7}
+      ],
+      "sector_weights_pct": {"Treasury": 24.6, "Agency MBS": 27.9, "Investment Grade Credit": 24.1, "Securitized": 9.2, "High Yield": 7.4, "Emerging Markets Debt": 4.3, "Cash": 2.5},
+      "region_weights_pct": {"United States": 88.1, "Developed ex US": 5.4, "Emerging Markets": 4.0, "Cash": 2.5}
+    },
+    {
+      "fund_id": "SLG",
+      "name": "Summit Ridge US Large Cap Growth Fund",
+      "affiliate": "Summit Ridge Investors",
+      "asset_class": "Equity",
+      "strategy": "Concentrated US large cap growth",
+      "objective": "Long-term growth of capital",
+      "benchmark": "US Large Cap Growth Benchmark (synthetic series)",
+      "inception_date": "2014-07-01",
+      "fund_aum_usd_mm": 3100,
+      "strategy_aum_usd_mm": 8900,
+      "vehicles": ["Mutual fund", "Separate account"],
+      "number_of_holdings": 36,
+      "active_share_pct": 72.1,
+      "tracking_error_target_pct": "5-8",
+      "turnover_pct_trailing_12m": 28,
+      "share_classes": [
+        {"class": "Y", "management_fee_pct": 0.60, "net_expense_ratio_pct": 0.70, "minimum_investment_usd": 100000},
+        {"class": "N", "management_fee_pct": 0.60, "net_expense_ratio_pct": 0.65, "minimum_investment_usd": 1000000},
+        {"class": "A", "management_fee_pct": 0.60, "net_expense_ratio_pct": 0.95, "minimum_investment_usd": 2500, "12b1_fee_pct": 0.25}
+      ],
+      "separate_account_fee_schedule": {
+        "minimum_account_usd_mm": 50,
+        "tiers": [
+          {"from_usd_mm": 0, "to_usd_mm": 50, "fee_pct": 0.55},
+          {"from_usd_mm": 50, "to_usd_mm": 150, "fee_pct": 0.45},
+          {"from_usd_mm": 150, "to_usd_mm": null, "fee_pct": 0.35}
+        ]
+      },
+      "net_expense_ratio_for_net_returns_pct": 0.70,
+      "net_of_fee_basis": "Net returns are net of the Y share class net expense ratio (0.70% per year).",
+      "team": {
+        "portfolio_managers": [
+          {"name": "Jordan Blake", "role": "Lead portfolio manager", "industry_years": 20, "firm_start_year": 2009},
+          {"name": "Sofia Alvarez, CFA", "role": "Co-portfolio manager", "industry_years": 11, "firm_start_year": 2018}
+        ],
+        "dedicated_analysts": 6,
+        "changes_last_3_years": []
+      },
+      "top_holdings": [
+        {"name": "Litware Software", "sector": "Information Technology", "country": "United States", "weight_pct": 7.8},
+        {"name": "Contoso Semiconductor", "sector": "Information Technology", "country": "United States", "weight_pct": 7.2},
+        {"name": "Proseware Cloud", "sector": "Information Technology", "country": "United States", "weight_pct": 6.1},
+        {"name": "Fabrikam Biotech", "sector": "Health Care", "country": "United States", "weight_pct": 5.4},
+        {"name": "Adventure Works Digital", "sector": "Communication Services", "country": "United States", "weight_pct": 5.0},
+        {"name": "Wide World Marketplaces", "sector": "Consumer Discretionary", "country": "United States", "weight_pct": 4.6},
+        {"name": "Tailspin Mobility", "sector": "Consumer Discretionary", "country": "United States", "weight_pct": 4.1},
+        {"name": "Woodgrove Payments", "sector": "Financials", "country": "United States", "weight_pct": 3.9},
+        {"name": "Fabrikam Data Centers", "sector": "Real Estate", "country": "United States", "weight_pct": 3.5},
+        {"name": "Alpine Medical Devices", "sector": "Health Care", "country": "United States", "weight_pct": 3.3}
+      ],
+      "sector_weights_pct": {"Information Technology": 41.2, "Communication Services": 12.3, "Consumer Discretionary": 14.7, "Health Care": 13.1, "Financials": 8.4, "Industrials": 4.9, "Real Estate": 3.5, "Cash": 1.9},
+      "region_weights_pct": {"United States": 98.1, "Cash": 1.9}
+    }
+  ]
+}

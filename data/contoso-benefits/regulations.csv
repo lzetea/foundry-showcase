@@ -1,0 +1,9 @@
+country_code,country,scheme,rule_summary,daily_cap_local,currency,digital_mandate,employer_tax_relief_pct,merchant_fee_cap_pct,last_reform_year
+BR,Brazil,Programa de Alimentacao do Trabalhador,Employers prefund a dedicated meal-benefit account; credits are ring-fenced to food retail and cannot be withdrawn as cash,41.00,BRL,partial,20,3.6,2023
+FR,France,Titre-Restaurant,Employer contribution is exempt from social charges up to a daily ceiling; paper titles are being phased out in favour of cards and apps,7.50,EUR,phased,50,3.5,2025
+IT,Italy,Buoni Pasto,Electronic vouchers carry a higher tax-free ceiling than paper; merchant commissions are capped by public procurement rules,8.00,EUR,incentivised,100,5.0,2024
+BE,Belgium,Maaltijdcheque,Meal cheques must be issued electronically; credits carry a fixed validity window and expire if unused,8.00,EUR,mandatory,100,4.0,2026
+RO,Romania,Tichete de masa,Face value is indexed twice a year against inflation and is capped by ministerial order,40.18,RON,mandatory,100,2.5,2026
+ES,Spain,Ticket Restaurant,Daily amounts below the exemption limit are free of income tax withholding provided usage evidence is retained,11.00,EUR,phased,100,4.5,2026
+TR,Turkey,Yemek Karti,Cards may only be accepted by merchants registered in eligible food-service categories,240.00,TRY,mandatory,100,7.5,2026
+CZ,Czechia,Stravenkovy pausal,A cash meal allowance runs in parallel with the voucher scheme and shares the same tax-free ceiling,123.90,CZK,optional,100,4.0,2021

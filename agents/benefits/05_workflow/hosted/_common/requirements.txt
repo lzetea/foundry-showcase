@@ -1,0 +1,9 @@
+# Matches scenario 04's known-good hosted-agent set.
+# Use agent-framework-foundry, NOT the meta agent-framework package: the meta
+# package resolves a mismatched FoundryChatClient/openai pair and streaming
+# fails with "'AsyncStreamWrapper' object has no attribute 'parse'".
+agent-framework-foundry
+agent-framework-foundry-hosting>=1.0.0a260630
+azure-identity
+azure-search-documents>=11.7.0b2
+python-dotenv

@@ -15,9 +15,13 @@
                 <set-backend-service backend-id="langgraph-agent" />
                 <rewrite-uri template="@(context.Request.OriginalUrl.Path.Substring(context.Request.OriginalUrl.Path.IndexOf(&quot;/agents/langgraph&quot;) + &quot;/agents/langgraph&quot;.Length))" />
             </when>
+            <when condition="@(context.Request.OriginalUrl.Path.Contains(&quot;/agents/workflow&quot;))">
+                <set-backend-service backend-id="workflow-agent" />
+                <rewrite-uri template="@(context.Request.OriginalUrl.Path.Substring(context.Request.OriginalUrl.Path.IndexOf(&quot;/agents/workflow&quot;) + &quot;/agents/workflow&quot;.Length))" />
+            </when>
             <otherwise>
                 <return-response>
-                    <set-status code="404" reason="No agent matched. Use /agents/maf/* or /agents/langgraph/*." />
+                    <set-status code="404" reason="No agent matched. Use /agents/maf/*, /agents/langgraph/* or /agents/workflow/*." />
                 </return-response>
             </otherwise>
         </choose>

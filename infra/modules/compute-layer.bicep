@@ -48,6 +48,9 @@ param mafContainerImage string = ''
 @description('LangGraph agent container image. When empty, the container app is provisioned with a public placeholder image and becomes functional once the per-scenario deploy script rolls the real image.')
 param langGraphContainerImage string = ''
 
+@description('Workflow agent container image (scenario 05). When empty, the container app is provisioned with a public placeholder image and becomes functional once the per-scenario deploy script rolls the real image.')
+param workflowContainerImage string = ''
+
 @description('Model deployment name passed to hosted agents.')
 param modelDeploymentName string = 'gpt-5'
 
@@ -71,6 +74,10 @@ param apimAgentsJwtTenantId string = tenant().tenantId
 
 @description('When true, APIM subscription keys are persisted to Key Vault and injected into container apps as opt-in AZURE_OPENAI_ENDPOINT + AZURE_OPENAI_API_KEY env vars. Agents keep using AAD auth by default; flip their code to honour the api-key to route through APIM.')
 param apimSecretsToKeyVault bool = true
+
+@description('Key Vault public network access.')
+@allowed([ 'Enabled', 'Disabled' ])
+param keyVaultPublicNetworkAccess string = 'Enabled'
 
 // ============================================================
 // Role IDs
@@ -112,7 +119,7 @@ module keyVault 'br/public:avm/res/key-vault/vault:0.13.3' = {
     enablePurgeProtection: false // PoC: allow easy teardown
     enableSoftDelete: true
     softDeleteRetentionInDays: 7
-    publicNetworkAccess: 'Enabled'
+    publicNetworkAccess: keyVaultPublicNetworkAccess
   }
 }
 
@@ -232,6 +239,7 @@ var commonSecrets = [
 var placeholderContainerImage = 'mcr.microsoft.com/k8se/quickstart:latest'
 var effectiveMafImage = !empty(mafContainerImage) ? mafContainerImage : placeholderContainerImage
 var effectiveLangGraphImage = !empty(langGraphContainerImage) ? langGraphContainerImage : placeholderContainerImage
+var effectiveWorkflowImage = !empty(workflowContainerImage) ? workflowContainerImage : placeholderContainerImage
 
 // ============================================================
 // MAF Agent container app
@@ -316,6 +324,49 @@ module langGraphApp 'br/public:avm/res/app/container-app:0.22.1' = {
 }
 
 // ============================================================
+// Workflow Agent container app (scenario 05)
+// ============================================================
+module workflowApp 'br/public:avm/res/app/container-app:0.22.1' = {
+  name: 'ca-wf-${resourceToken}'
+  params: {
+    name: 'ca-workflow-agent'
+    location: location
+    tags: union(tags, { 'azd-service-name': 'workflow-agent' })
+    environmentResourceId: acaEnvironment.outputs.resourceId
+    managedIdentities: {
+      userAssignedResourceIds: [ appsIdentity.outputs.resourceId ]
+    }
+    registries: [
+      {
+        server: containerRegistryLoginServer
+        identity: appsIdentity.outputs.resourceId
+      }
+    ]
+    ingressExternal: true
+    ingressTargetPort: 8088
+    ingressTransport: 'auto'
+    scaleSettings: {
+      // Unlike scenarios 02/03 this app serves a live SSE UI, so a cold start
+      // would stall the stream mid-demo. Drop to 0 if idle cost matters more.
+      minReplicas: 1
+      maxReplicas: 3
+    }
+    secrets: commonSecrets
+    containers: [
+      {
+        name: 'workflow-agent'
+        image: effectiveWorkflowImage
+        resources: {
+          cpu: json('0.5')
+          memory: '1Gi'
+        }
+        env: commonEnvVars
+      }
+    ]
+  }
+}
+
+// ============================================================
 // APIM (optional AI Gateway)
 // ============================================================
 module apim 'br/public:avm/res/api-management/service:0.14.1' = if (!empty(apimPublisherEmail)) {
@@ -363,6 +414,7 @@ module apimGateway 'apim-ai-gateway.bicep' = if (!empty(apimPublisherEmail)) {
     aiFoundryAccountName: aiFoundryAccountName
     mafAgentFqdn: mafApp.outputs.fqdn
     langGraphAgentFqdn: langGraphApp.outputs.fqdn
+    workflowAgentFqdn: workflowApp.outputs.fqdn
     applicationInsightsResourceId: applicationInsightsResourceId
     applicationInsightsInstrumentationKey: !empty(applicationInsightsResourceId) ? appInsightsRef!.properties.InstrumentationKey : ''
     openAiApiVersion: apimOpenAiApiVersion
@@ -488,7 +540,7 @@ output acaEnvironmentName string = acaEnvironment.outputs.name
 
 output mafAgentFqdn string = mafApp.outputs.fqdn
 output langGraphAgentFqdn string = langGraphApp.outputs.fqdn
-
+output workflowAgentFqdn string = workflowApp.outputs.fqdn
 output cosmosEndpoint string = cosmos.outputs.endpoint
 output cosmosName string = cosmos.outputs.name
 
@@ -499,6 +551,7 @@ output apimGatewayUrl string = !empty(apimPublisherEmail) ? 'https://${apim!.out
 output apimName string = !empty(apimPublisherEmail) ? apim!.outputs.name : ''
 output apimMafAgentUrl string = !empty(apimPublisherEmail) ? apimGateway!.outputs.mafAgentApimUrl : ''
 output apimLangGraphAgentUrl string = !empty(apimPublisherEmail) ? apimGateway!.outputs.langGraphAgentApimUrl : ''
+output apimWorkflowAgentUrl string = !empty(apimPublisherEmail) ? apimGateway!.outputs.workflowAgentApimUrl : ''
 output apimOpenAiGatewayUrl string = !empty(apimPublisherEmail) ? apimGateway!.outputs.openAiGatewayUrl : ''
 output apimAgentsSubscriptionResourceId string = !empty(apimPublisherEmail) ? apimGateway!.outputs.agentsSubscriptionResourceId : ''
 output apimOpenAiSubscriptionResourceId string = !empty(apimPublisherEmail) ? apimGateway!.outputs.openAiSubscriptionResourceId : ''

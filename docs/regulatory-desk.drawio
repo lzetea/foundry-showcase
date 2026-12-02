@@ -1,0 +1,291 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="regulatory-desk" name="Regulatory Change Desk">
+    <mxGraphModel dx="1920" dy="1080" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Contoso Benefits&lt;/b&gt;&amp;nbsp; Regulatory Change Desk · architecture" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=30;fontColor=#0C3B5E;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="14" width="1200" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Orchestrated by an Agent Framework workflow, not by an orchestrator agent · five Foundry hosted agents on gpt-5.4-mini · no escalation memo without human approval" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=16;fontColor=#484644;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="1440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_call" value="" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#0F6CBD;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1566" y="34" as="sourcePoint" />
+            <mxPoint x="1616" y="34" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_call_t" value="request / call" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#484644;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1626" y="24" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_tel" value="" style="html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#8A8886;strokeWidth=2;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1566" y="62" as="sourcePoint" />
+            <mxPoint x="1616" y="62" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_tel_t" value="telemetry (OpenTelemetry)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#484644;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1626" y="52" width="250" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c_users" value="Users &amp;amp; callers" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F3F9FD;strokeColor=#0078D4;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;fontSize=17;fontColor=#0078D4;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="220" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c_aca" value="Azure Container Apps · web app + orchestrator" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F5FAFF;strokeColor=#0F6CBD;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=42;spacingTop=5;fontStyle=1;fontSize=17;fontColor=#0F6CBD;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="560" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c_aca_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/other/02989-icon-service-Container-Apps-Environments.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="349" y="126" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_foundry" value="Microsoft Foundry · project" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#FAF6FD;strokeColor=#5C2E91;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=42;spacingTop=5;fontStyle=1;fontSize=17;fontColor=#5C2E91;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="990" y="120" width="560" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c_foundry_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/03513-icon-service-AI-Studio.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="999" y="126" width="26" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_knowledge" value="Enterprise knowledge" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F4FBF4;strokeColor=#107C10;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;fontSize=17;fontColor=#107C10;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="120" width="240" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="person" value="&lt;b&gt;Compliance lead&lt;/b&gt;&lt;br&gt;Contoso France&lt;br&gt;web browser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DEECF9;strokeColor=#0078D4;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="55" y="166" width="190" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="person_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Microsoft_365_Content_Icons/Microsoft%20Blue/48x48%20Dark%20Blue%20Icon/Person.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="67" y="196" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts" value="&lt;b&gt;Scripted runs&lt;/b&gt;&lt;br&gt;trace &amp;amp; evaluation&lt;br&gt;scripts (Python)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DEECF9;strokeColor=#0078D4;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="55" y="640" width="190" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/general/10796-icon-service-Dev-Console.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="67" y="670" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="webapp" value="&lt;b&gt;Change Desk web app&lt;/b&gt; · FastAPI&lt;br&gt;market radar · live run view (SSE) · approval card&lt;br&gt;POST /responses for scripted runs, gate auto-approved" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CFE4FA;strokeColor=#0F6CBD;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="370" y="166" width="500" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="webapp_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/other/02884-icon-service-Worker-Container-App.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="382" y="196" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c_workflow" value="&lt;b&gt;Orchestrator · Agent Framework workflow&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#484644&quot; style=&quot;font-size:12px&quot;&gt;a graph declared in code, not an LLM · runs inside the web app&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#EAF3FC;strokeColor=#2B7CD3;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=40;spacingTop=5;fontStyle=0;fontSize=15;fontColor=#2B7CD3;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="370" y="306" width="500" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c_workflow_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/general/10852-icon-service-Workflow.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="379" y="312" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;1 · Signal intake&lt;/b&gt; · code&lt;br&gt;matches the decree in the signal feed (Web IQ role, simulated)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3EEFA;strokeColor=#0F6CBD;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="400" y="360" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;2 · Analysts in parallel&lt;/b&gt; · Foundry agents&lt;br&gt;fan-out over the Responses API with an Entra token" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="400" y="440" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;3 · Assessor&lt;/b&gt; · code&lt;br&gt;deterministic score: exposure, bindingness, precedent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3EEFA;strokeColor=#0F6CBD;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="400" y="520" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;4 · Approval gate&lt;/b&gt; · human&lt;br&gt;the run pauses until the compliance lead decides" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDEBD3;strokeColor=#C25E00;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="400" y="600" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;b&gt;5 · Writer&lt;/b&gt; · Foundry agent&lt;br&gt;High + approved → escalation memo, else watch note" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="400" y="680" width="440" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="c_analysts" value="Analysts · Foundry hosted agents" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F7F2FC;strokeColor=#8764B8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;fontSize=14;fontColor=#8764B8;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="165" width="330" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;b&gt;Rules analyst&lt;/b&gt;&lt;br&gt;scheme rules and card parameters&lt;br&gt;&lt;font color=&quot;#5C2E91&quot;&gt;Foundry IQ role · search tool&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="205" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="231" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="exposure" value="&lt;b&gt;Exposure analyst&lt;/b&gt;&lt;br&gt;beneficiaries, clients, volumes&lt;br&gt;&lt;font color=&quot;#5C2E91&quot;&gt;Fabric IQ role (simulated) · CSV tool&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="313" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="exposure_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="339" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="precedent" value="&lt;b&gt;Precedent analyst&lt;/b&gt;&lt;br&gt;closest precedent and its impact&lt;br&gt;&lt;font color=&quot;#5C2E91&quot;&gt;Foundry IQ role · search tool&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="421" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="precedent_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="447" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c_writers" value="Writers · Foundry hosted agents" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F7F2FC;strokeColor=#8764B8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;fontSize=14;fontColor=#8764B8;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="575" width="330" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="memo" value="&lt;b&gt;Escalation memo writer&lt;/b&gt;&lt;br&gt;High signal approved by the lead" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=52;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="612" width="290" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="memo_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="625" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="watch" value="&lt;b&gt;Watch note writer&lt;/b&gt;&lt;br&gt;every other outcome" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFE7F8;strokeColor=#7E57C2;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=52;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="680" width="290" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="watch_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10165-icon-service-Bot-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="693" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="&lt;b&gt;gpt-5.4-mini&lt;/b&gt;&lt;br&gt;Foundry model&lt;br&gt;deployment" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E4D5F2;strokeColor=#5C2E91;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=center;verticalAlign=bottom;spacingBottom=8;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="590" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="model_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/03438-icon-service-Azure-OpenAI.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="600" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="&lt;b&gt;Azure AI Search&lt;/b&gt;&lt;br&gt;knowledge index&lt;br&gt;&lt;font style=&quot;font-size:13px&quot;&gt;contoso-desk-knowledge&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DFF6DD;strokeColor=#107C10;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=50;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1655" y="196" width="210" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="search_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/ai%20+%20machine%20learning/10044-icon-service-Cognitive-Search.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1667" y="237" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="docs" value="&lt;b&gt;15 documents&lt;/b&gt;&lt;br&gt;scheme dossiers,&lt;br&gt;precedent memos,&lt;br&gt;opinion, playbook&lt;br&gt;(all synthetic)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF7E8;strokeColor=#107C10;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=50;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1655" y="348" width="210" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="docs_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Microsoft_365_Content_Icons/Microsoft%20Blue/48x48%20Dark%20Blue%20Icon/Document.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1667" y="393" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rbac" value="&lt;b&gt;Least privilege, per agent&lt;/b&gt;&lt;br&gt;Only the rules and precedent&lt;br&gt;analysts hold Search Index&lt;br&gt;Data Reader, each on its own&lt;br&gt;agent identity. The exposure&lt;br&gt;analyst and the writers have&lt;br&gt;no role on the index." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#B58B00;strokeWidth=1.5;fontColor=#201F1E;fontSize=13;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1655" y="500" width="210" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="c_lz" value="AI landing zone services · shared by every agent" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=4 3;fillColor=#F8F8F8;strokeColor=#605E5C;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;fontStyle=1;fontSize=17;fontColor=#605E5C;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="850" width="1540" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="apim" value="&lt;b&gt;API Management · AI gateway&lt;/b&gt;&lt;br&gt;/agents/workflow → desk /responses&lt;br&gt;one governed entry point for scripts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDEBE9;strokeColor=#605E5C;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="370" y="890" width="330" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="apim_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/integration/10042-icon-service-API-Management-Services.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="382" y="934" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="entra" value="&lt;b&gt;Microsoft Entra ID&lt;/b&gt;&lt;br&gt;managed identity for the desk app&lt;br&gt;own agent identity per hosted agent&lt;br&gt;RBAC scoped per agent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDEBE9;strokeColor=#605E5C;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="730" y="890" width="330" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="entra_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Microsoft_Entra_architecture_icons/Microsoft%20Entra%20color%20icons%20SVG/Microsoft%20Entra%20ID%20color%20icon.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="742" y="934" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="appi" value="&lt;b&gt;Application Insights&lt;/b&gt;&lt;br&gt;workflow spans + agent traces&lt;br&gt;also in Foundry → Agents → Traces" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDEBE9;strokeColor=#605E5C;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="890" width="330" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="appi_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/management%20+%20governance/00012-icon-service-Application-Insights.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1102" y="934" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" value="&lt;b&gt;Container Registry&lt;/b&gt;&lt;br&gt;desk app + five hosted-agent images&lt;br&gt;pinned package versions" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDEBE9;strokeColor=#605E5C;strokeWidth=1.5;fontColor=#201F1E;fontSize=14;align=left;verticalAlign=middle;spacingLeft=56;spacingRight=6;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="890" width="400" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="acr_icon" value="" style="shape=image;html=1;image=https://tomkiljo.github.io/ms-icons/icons/Azure_Public_Service_Icons/Icons/containers/10105-icon-service-Container-Registries.svg;imageAspect=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1462" y="934" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l_person" value="run · approve" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#0078D4;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="250" y="176" width="116" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_run" value="in-process: start · stream events · resume after approval" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=13;fontColor=#0F6CBD;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="380" y="272" width="422" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="l_fanin" value="fan-in" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#6B7280;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="628" y="499" width="60" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_fanout" value="3 parallel calls" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#7E57C2;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="872" y="444" width="116" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_write" value="memo or note" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#7E57C2;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="872" y="684" width="116" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_search_r" value="search_knowledge" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#107C10;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="224" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_search_p" value="search_knowledge" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#107C10;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="440" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_model" value="inference" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#5C2E91;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1346" y="482" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_index" value="indexed" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#107C10;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1766" y="318" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_apim" value="/agents/workflow&lt;br&gt;→ desk /responses" style="text;html=1;whiteSpace=wrap;align=right;verticalAlign=middle;fontSize=13;fontColor=#605E5C;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="130" y="400" width="162" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="l_scripts" value="Responses API call" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=13;fontColor=#0078D4;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="150" y="928" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_tel_wf" value="workflow spans" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#8A8886;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="826" y="772" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_tel_ag" value="agent traces" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#8A8886;fontFamily=Segoe UI;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1306" y="796" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="All data is synthetic. Web IQ and Fabric IQ roles are simulated in this demo; the Foundry IQ role is retrieval over the enterprise knowledge index." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;fontColor=#605E5C;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1044" width="1840" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_person" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#0078D4;strokeWidth=2;exitX=1;exitY=0.354167;exitDx=0;exitDy=0;entryX=0;entryY=0.354167;entryDx=0;entryDy=0;" edge="1" parent="1" source="person" target="webapp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_run" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#0F6CBD;strokeWidth=2;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=0.931818;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="webapp" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s1s2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#6B7280;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s2s3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#6B7280;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s3s4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#6B7280;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s4s5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#6B7280;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fanout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7E57C2;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.821622;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="c_analysts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_write" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#7E57C2;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.765714;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="c_writers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_search_r" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#107C10;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.473214;entryDx=0;entryDy=0;" edge="1" parent="1" source="rules" target="search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_search_p" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#107C10;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.839286;entryDx=0;entryDy=0;" edge="1" parent="1" source="precedent" target="search">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1600" y="465" />
+              <mxPoint x="1600" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_model_a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5C2E91;strokeWidth=2;exitX=1;exitY=0.918919;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_analysts" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_model_w" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5C2E91;strokeWidth=2;exitX=1;exitY=0.428571;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_writers" target="model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_index" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#107C10;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="docs" target="search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_scripts" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#0078D4;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="scripts" target="apim">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="952" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_apim" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#605E5C;strokeWidth=2;exitX=0;exitY=0.177419;exitDx=0;exitDy=0;entryX=0;entryY=0.770833;entryDx=0;entryDy=0;" edge="1" parent="1" source="apim" target="webapp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="912" />
+              <mxPoint x="300" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tel_wf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#8A8886;strokeWidth=2;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.212121;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="c_workflow" target="appi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="815" />
+              <mxPoint x="1160" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tel_ag" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#8A8886;strokeWidth=2;exitX=0.553571;exitY=1;exitDx=0;exitDy=0;entryX=0.636364;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=4 3;" edge="1" parent="1" source="c_foundry" target="appi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
